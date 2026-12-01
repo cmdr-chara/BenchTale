@@ -2,6 +2,8 @@
 
 Every `why` the model produced, in order. 800 steps, first deterministic-input measurement.
 
+> **Known caveat — color swap.** During this run the screenshot capture pipeline returned frames with red and blue channels swapped (BGR instead of RGB — fixed in commit `cd96f55`, after the run). The model therefore saw a color-shifted game: this is why it consistently describes the Ruins' yellow switch arrows and yellow lever as "blue". Layout, shapes, text and positions were unaffected, and the run's conclusions (navigation-precision failure at the lever puzzle) do not depend on color — but any color reference in the monologue below should be read with this in mind.
+
 
 ## room_introstory (step 0, plot 0)
 

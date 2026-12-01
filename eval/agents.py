@@ -478,7 +478,7 @@ class LeaderJevAgent(JevAgent):
         super().__init__()
         self.leader_model = os.environ.get("UBENCH_LEADER_MODEL",
                                            "deepseek/deepseek-v4.1-flash")
-        self.leader_every = int(os.environ.get("UBENCH_LEADER_EVERY", "12"))
+        self.leader_every = int(os.environ.get("UBENCH_LEADER_EVERY", "8"))
         self.objective = ""
         self.objective_age = 0
         self.name = f"leaderjev-{self.leader_model.split('/')[-1]}+{self.model.split('/')[-1]}"
@@ -507,7 +507,7 @@ class LeaderJevAgent(JevAgent):
             f"stuck_steps: {self._stuck}\n"
             f"previous_objective: {self.objective or '(none)'}\n"
             "micro-objective:")
-        b64 = _png_b64(screen)
+        b64 = _png_b64(screen, max_w=640)
         if b64:
             content = [{"type": "text", "text": prompt},
                        {"type": "image_url",

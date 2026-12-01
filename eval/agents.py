@@ -361,6 +361,9 @@ class JevAgent(Agent):
         self._stuck = 0
         self._last_sig = None
 
+    def _payload_state_extra(self) -> dict:
+        return {}
+
     def _signature(self, st: dict):
         return (st.get("room_name"), st.get("px"), st.get("py"),
                 st.get("dialogue"), st.get("choicer"), st.get("naming"),
@@ -395,6 +398,7 @@ class JevAgent(Agent):
             "step": self.step_count,
             "stuck_steps": self._stuck,
         }
+        state.update(self._payload_state_extra())
         assets = {}
         b64 = _png_b64(obs.get("screen"))
         if b64:
@@ -457,8 +461,84 @@ class JevAgent(Agent):
         return action
 
 
+class LeaderJevAgent(JevAgent):
+    """Hybrid leader+decision-model agent: a chat LLM (deepseek-flash via the
+    Provider API) reads the pruned state every N steps — or when jev gets
+    stuck — and emits one short micro-objective ("move the cursor onto Done
+    and confirm"). jev then executes key-by-key with that objective in its
+    state. This is the canonical decision-model architecture: planning in
+    the leader, reflexes in jev.
+
+    The leader output is logged inside each step's `why`. Env:
+    UBENCH_LEADER_MODEL, UBENCH_LEADER_EVERY (default 12)."""
+
+    CHAT_ENDPOINT = "https://api.commandcode.ai/provider/v1/chat/completions"
+
+    def __init__(self):
+        super().__init__()
+        self.leader_model = os.environ.get("UBENCH_LEADER_MODEL",
+                                           "deepseek/deepseek-v4.1-flash")
+        self.leader_every = int(os.environ.get("UBENCH_LEADER_EVERY", "12"))
+        self.objective = ""
+        self.objective_age = 0
+        self.name = f"leaderjev-{self.leader_model.split('/')[-1]}+{self.model.split('/')[-1]}"
+
+    def _post_chat(self, payload: dict) -> dict:
+        import urllib.request
+        req = urllib.request.Request(
+            self.CHAT_ENDPOINT, data=json.dumps(payload).encode(),
+            headers={"Authorization": f"Bearer {self.key}",
+                     "Content-Type": "application/json",
+                     "User-Agent": "benchtale/1.0"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read().decode())
+
+    def _consult_leader(self, st: dict) -> str:
+        prompt = (
+            "You are the strategy planner for an agent playing Undertale. You see the game state as JSON "
+            "and the recent key presses. Give ONE short micro-objective for the next few steps — a concrete "
+            "cursor/movement instruction executable with z/x/c and arrow keys only (e.g. 'move the cursor down "
+            "to the bottom row, then right onto Done, then press z'). One sentence, no explanation, no strategy "
+            "beyond what the state shows. Never reference guides or outside knowledge.\n"
+            f"manual: {_JEV_MANUAL}\n"
+            f"state: {json.dumps(st)}\n"
+            f"recent_actions: {json.dumps(self.memory[-self.memory_n:])}\n"
+            f"stuck_steps: {self._stuck}\n"
+            f"previous_objective: {self.objective or '(none)'}\n"
+            "micro-objective:")
+        try:
+            out = self._post_chat({
+                "model": self.leader_model,
+                "messages": [{"role": "user", "content": prompt}],
+                "max_tokens": 300,
+            })
+            txt = (out["choices"][0]["message"].get("content") or "").strip()
+            return txt.splitlines()[0][:240] if txt else ""
+        except Exception as e:
+            return f"(leader error: {e!r:.80})"
+
+    def act(self, obs: dict) -> dict:
+        st = _prune_state(obs.get("state") or {})
+        need = (not self.objective or self.objective.startswith("(")
+                or self.step_count % self.leader_every == 0
+                or self._stuck >= 6)
+        if need:
+            self.objective = self._consult_leader(st)
+            self.objective_age = 0
+        else:
+            self.objective_age += 1
+
+        action = super().act(obs)
+        if not action["why"].startswith("(jev error"):
+            action["why"] = f"[obj: {self.objective}] " + action["why"]
+        return action
+
+    def _payload_state_extra(self) -> dict:
+        return {"objective": self.objective}
+
+
 AGENTS = {"scripted": ScriptedConfirmAgent, "vlm": VLMAgent, "cmd": CmdCLiAgent,
-          "jev": JevAgent}
+          "jev": JevAgent, "leaderjev": LeaderJevAgent}
 
 
 def make_agent(name: str) -> Agent:

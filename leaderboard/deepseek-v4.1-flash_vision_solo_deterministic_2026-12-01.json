@@ -1,0 +1,18 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash",
+  "agent": "vlm (vision+reasoning solo, reactive step-by-step)",
+  "date": "2026-12-01",
+  "score": 0.05263157894736842,
+  "milestones_hit": [
+    "ruins:game_start",
+    "ruins:flowey_done",
+    "ruins:ruins_entry"
+  ],
+  "steps": 800,
+  "wall_clock_min": 89,
+  "obs_mode": "full (fullscreen screenshots + state)",
+  "config": "deterministic bridge-only input (no OS events), naming-screen semantics in system prompt, psychological inner monologue required",
+  "cost_usd": 0.6,
+  "failure_mode": "FIRST CLEAN MEASUREMENT in BenchTale history: input fully deterministic (zero OS injection; verified 1 press = exactly 1 cursor cell). This is the first run where every failure is attributable to the model alone. Progression: naming screen passed in <49 steps (vs 141 best pre-fix, vs never in the broken harness), intro and first room navigated, full Flowey encounter completed including the scripted battle sequence (plot 0->1), Toriel rescue dialogue, entered the Ruins proper (room_ruins3, plot 4) at ~step 420. Genuine failure mode: spatial navigation precision at the first lever puzzle in room_ruins3. For the final ~380 steps the model correctly identified the blue lever ('the little blue switch is up and to my left, practically within reach') and attempted multi-key combos (left+up+z) but never closed the final distance - plot froze at 4.5 while its monologue shows rising frustration and self-correction loops. Not a perception failure (it saw the lever), not a knowledge failure (it knew to pull it): an execution failure in continuous 2D navigation with discrete step-quantized movement. 3/10 main ruins milestones, score 0.0526.",
+  "notes": "run dir runs/dssolo9 (gitignored). Prior runs' failures were dominated by harness artifacts (dropped key edges, phantom key-repeat); this run invalidates none of their lessons but supersedes them as the reference measurement. The lever-puzzle stall is the first genuinely model-attributable failure mode documented on BenchTale."
+}

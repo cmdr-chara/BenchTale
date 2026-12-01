@@ -1,0 +1,15 @@
+{
+  "model": "leader: deepseek/deepseek-v4.1-flash (vision, effort=low) + executor: typesafe/jev-1.14.0 (vision+manual tier)",
+  "mode": "lite",
+  "score": 0.0,
+  "milestones_hit": [],
+  "milestone_frames": {},
+  "milestone_seconds": {},
+  "steps": 400,
+  "wall_clock_s": 938,
+  "deaths": 0,
+  "event_counts": {
+    "room": 2
+  },
+  "notes": "Second hybrid run with 640px leader vision, 8-step cadence, reasoning_effort=low. The pipeline fully works: leader objectives were correct and specific (72/104 about reaching Done/confirming Yes), jev executed with high confidence (z at conf 0.97 on Done). The agent repeatedly typed a name, navigated to the bottom row onto Done (sel -1 col 2) and confirmed. The final wall is the yes/no confirm screen: No is the default cursor position, so the required sequence is right-then-z in tight succession \u2014 but jev re-decides every step independently and presses z 245/400 times, so confirmations kept landing on No and wiping progress back to the grid. Measured boundary of one-shot decision models: they cannot execute precise multi-step sequences when each step is re-evaluated in isolation. Score 0.0, never left room_intromenu. run dir: runs/leaderjev4"
+}

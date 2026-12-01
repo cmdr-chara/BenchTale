@@ -1,0 +1,70 @@
+{
+  "agent": "vlm-deepseek/deepseek-v4.1-flash",
+  "mode": "lite",
+  "obs_mode": "full",
+  "steps": 800,
+  "wall_clock_s": 5340.5,
+  "route": "early",
+  "milestones": {
+    "ruins": {
+      "main": [
+        "flowey_done",
+        "game_start",
+        "ruins_entry"
+      ],
+      "optional": [],
+      "main_score": 0.3,
+      "opt_score": 0.0
+    },
+    "snowdin": {
+      "main": [],
+      "optional": [],
+      "main_score": 0.0,
+      "opt_score": 0.0
+    },
+    "waterfall": {
+      "main": [],
+      "optional": [],
+      "main_score": 0.0,
+      "opt_score": 0.0
+    },
+    "hotland": {
+      "main": [],
+      "optional": [],
+      "main_score": 0.0,
+      "opt_score": 0.0
+    },
+    "endgame": {
+      "main": [],
+      "optional": [],
+      "main_score": 0.0,
+      "opt_score": 0.0
+    }
+  },
+  "milestone_first_hit": {
+    "ruins:game_start": {
+      "frame": 625,
+      "s": 148.03,
+      "kind": "main"
+    },
+    "ruins:flowey_done": {
+      "frame": 5985,
+      "s": 1391.59,
+      "kind": "main"
+    },
+    "ruins:ruins_entry": {
+      "frame": 8579,
+      "s": 2370.03,
+      "kind": "main"
+    }
+  },
+  "deaths": 0,
+  "event_counts": {
+    "room": 9,
+    "dialogue": 56,
+    "plot": 5,
+    "hp": 2
+  },
+  "score": 0.05263157894736842,
+  "optional_score": 0.0
+}

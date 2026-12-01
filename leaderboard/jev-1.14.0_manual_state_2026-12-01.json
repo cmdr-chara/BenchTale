@@ -1,0 +1,15 @@
+{
+  "model": "typesafe/jev-1.14.0 (decision model, manual tier, via Command Code Provider API)",
+  "mode": "lite",
+  "score": 0.0,
+  "milestones_hit": [],
+  "milestone_frames": {},
+  "milestone_seconds": {},
+  "steps": 400,
+  "wall_clock_s": 412,
+  "deaths": 0,
+  "event_counts": {
+    "room": 2
+  },
+  "notes": "obs-mode=state + manual tier (controls and on-screen UI documented in the state; no strategy). Mean confidence rose 0.20 -> 0.30 vs the no-manual run and the enter-fixation disappeared, but the run still failed at name entry: typed a full 6-letter name (CESQSG), then kept confirming letters with z (300/400 presses) instead of moving down to the bottom-row Done button \u2014 down was pressed only 4/400 times. jev-1.14.0 cannot plan 2D grid navigation one decision at a time. Never left room_intromenu. run dir: runs/jev_manual1"
+}

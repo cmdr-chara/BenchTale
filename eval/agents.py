@@ -302,13 +302,24 @@ _JEV_KEY_CRITERIA = {
     "z": "confirm, interact, advance dialogue — the main action button",
     "x": "cancel, close menu",
     "c": "open the menu",
-    "up": "walk up, or move the menu cursor up",
-    "down": "walk down, or move the menu cursor down",
-    "left": "walk left, or move the menu cursor left",
-    "right": "walk right, or move the menu cursor right",
-    "enter": "alternate confirm button",
+    "up": "walk up when free in a room, or move the menu cursor up when a menu or grid is open",
+    "down": "walk down when free in a room, or move the menu cursor down when a menu or grid is open",
+    "left": "walk left when free in a room, or move the menu cursor left when a menu or grid is open",
+    "right": "walk right when free in a room, or move the menu cursor right when a menu or grid is open",
     "wait": "press nothing — let a cutscene or timer play out",
 }
+
+# "Manual tier": documents the controls and what is visually on screen —
+# parity with a human player, who sees the UI. No strategy or walkthrough.
+_JEV_MANUAL = (
+    "Controls: z confirms / interacts / advances dialogue. x cancels and closes "
+    "menus. c opens the menu. Arrow keys walk around rooms and move the cursor "
+    "in menus. Menus and grids are navigated with arrows and confirmed with z.\n"
+    "The naming screen shows a grid of letters; below it a bottom row with the "
+    "options Quit, Backspace, Done. Names accept at most 6 letters. Typing is "
+    "finished by moving the cursor to Done and confirming. After that a confirm "
+    "screen asks yes/no; move the cursor onto yes and confirm to start the game."
+)
 
 _JEV_HOLD_CRITERIA = {
     "tap": "a quick tap (~4 frames) — for menus and precise cursor moves",
@@ -377,6 +388,7 @@ class JevAgent(Agent):
             "model": self.model,
             "state": {
                 "game": "Undertale — you are playing it. Goal: progress through the game, starting by naming the fallen human and entering the Ruins.",
+                "manual": _JEV_MANUAL,
                 "current": st,
                 "recent_actions": self.memory[-self.memory_n:],
                 "step": self.step_count,

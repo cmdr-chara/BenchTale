@@ -1,0 +1,16 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash",
+  "agent": "vlm (vision+reasoning solo, reactive step-by-step)",
+  "date": "2026-12-01",
+  "score": 0.0175,
+  "milestones_hit": [
+    "ruins:game_start"
+  ],
+  "steps": 400,
+  "wall_clock_min": 53,
+  "obs_mode": "full (fullscreen screenshots + state)",
+  "config": "reasoning_effort default, max_tokens 900, naming-screen semantics in system prompt, psychological inner monologue required",
+  "cost_usd": 0.3,
+  "failure_mode": "HARNESS-INVALIDATED PARTIAL RUN. First model ever to pass the naming screen in a scored run (step 141, naming 2->5 after a genuine 30-step struggle with the No/Yes toggle, documented in its own inner monologue). Reached room_area1 (~step 150), navigated to the Flowey encounter (room_area1_2, step 257). There it pressed z 135/143 steps to advance typewriter dialogue that never advanced - POST-RUN ANALYSIS PROVED this was a harness artifact: in lite mode keys held across consecutive steps never regenerated OS-level key edges, and the fixed 50ms OS tap often closed before the suspended game pumped its first frame, so keyboard_check_pressed never fired. Verified by reproduction: identical lite stepping did not advance dialogue; the fix (key-down at press, key-up at release + explicit release phase each step) advances it correctly. The naming-screen pass predates the artifact's effect domain (menus use discrete presses interspersed with movement) and stands as a genuine result. Score 0.0175 (first non-zero ever) reflects the game_start milestone only.",
+  "notes": "run dir runs/dssolo2 (gitignored). Harness bug fixed in commit after this run; a re-run with correct input is the meaningful next measurement."
+}

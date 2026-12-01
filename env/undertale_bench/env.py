@@ -86,15 +86,19 @@ class UndertaleEnv(gym.Env):
         self._attach()
         if self._is_fullscreen():
             return
-        from .ipc import _focus_game, _os_tap
+        from .ipc import _focus_game, _os_key
         self.resume()
         _focus_game()
-        _os_tap("f4")
+        _os_key("f4", True)
+        time.sleep(0.1)
+        _os_key("f4", False)
         time.sleep(1.0)
         self._attach()
         if not self._is_fullscreen():  # one retry — focus stealing can miss
             _focus_game()
-            _os_tap("f4")
+            _os_key("f4", True)
+            time.sleep(0.1)
+            _os_key("f4", False)
             time.sleep(1.0)
             self._attach()
 
@@ -117,7 +121,14 @@ class UndertaleEnv(gym.Env):
         time.sleep(0.02)
         seq = self.ipc.send_keys(keys)
         self.ipc.wait_ack(seq)
-        state = self.ipc.wait_frames(hold)
+        self.ipc.wait_frames(hold)
+        # Release all keys before pausing and let the game run 2 frames on the
+        # release, so the next step's presses are fresh keyboard_check_pressed
+        # edges. Without this, a key held across consecutive steps never
+        # re-triggers the OS tap and typewriter dialogue can never advance.
+        rel = self.ipc.send_keys(dict(NO_KEYS))
+        self.ipc.wait_ack(rel)
+        state = self.ipc.wait_frames(2)
         self.pause()
 
         obs = self._obs(state)

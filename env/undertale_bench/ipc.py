@@ -38,18 +38,18 @@ def _game_foreground() -> bool:
         return False
 
 
-def _os_tap(key: str, hold: float = 0.05) -> None:
+def _os_key(key: str, down: bool) -> None:
     """Real OS-level key event — registers on keyboard_check/pressed (the
     buffered channel every menu reads), which the bridge's keyboard_key_press
-    sim never reaches on this runtime."""
+    sim never reaches on this runtime. Keys must go down at press time and up
+    at release time (not a fixed-duration tap): a tap shorter than the time
+    the suspended game needs to pump its first frame is never seen, because
+    keyboard_check_pressed edges are only visible while frames are running."""
     vk = _OS_VK.get(key)
     if vk is None:
         return
     try:
-        user32 = ctypes.windll.user32
-        user32.keybd_event(vk, 0, 0, 0)
-        time.sleep(hold)
-        user32.keybd_event(vk, 0, 2, 0)
+        ctypes.windll.user32.keybd_event(vk, 0, 0 if down else 2, 0)
     except Exception:
         pass
 
@@ -145,16 +145,21 @@ class BridgeIPC:
         else:
             raise TimeoutError("bench_cmd.txt locked by game")
         # Menus/naming/choicer/dialogue read keyboard_check_pressed, which
-        # ignores the bridge's simulated presses. Fire one real OS tap per
-        # newly-pressed key so every menu callsite works like human input.
-        new_presses = {k for k, v in keys.items() if v} - self._down_keys
-        self._down_keys = {k for k, v in keys.items() if v}
-        if new_presses:
+        # ignores the bridge's simulated presses. Mirror real OS key state:
+        # down-events for newly pressed keys, up-events for released ones, so
+        # edges span however long the game actually runs while the key is held.
+        pressed = {k for k, v in keys.items() if v}
+        new_presses = pressed - self._down_keys
+        releases = self._down_keys - pressed
+        self._down_keys = pressed
+        if new_presses or releases:
             if not _game_foreground():
                 _focus_game()
             if _game_foreground():
                 for k in sorted(new_presses):
-                    _os_tap(k)
+                    _os_key(k, True)
+                for k in sorted(releases):
+                    _os_key(k, False)
         return self._seq
 
     def goto_room(self, room_name: str) -> int:

@@ -296,7 +296,142 @@ class CmdCLiAgent(Agent):
         return action
 
 
-AGENTS = {"scripted": ScriptedConfirmAgent, "vlm": VLMAgent, "cmd": CmdCLiAgent}
+# ---------------------------------------------------------- typesafe/jev
+
+_JEV_KEY_CRITERIA = {
+    "z": "confirm, interact, advance dialogue — the main action button",
+    "x": "cancel, close menu",
+    "c": "open the menu",
+    "up": "walk up, or move the menu cursor up",
+    "down": "walk down, or move the menu cursor down",
+    "left": "walk left, or move the menu cursor left",
+    "right": "walk right, or move the menu cursor right",
+    "enter": "alternate confirm button",
+    "wait": "press nothing — let a cutscene or timer play out",
+}
+
+_JEV_HOLD_CRITERIA = {
+    "tap": "a quick tap (~4 frames) — for menus and precise cursor moves",
+    "short": "a short press (~12 frames) — small steps",
+    "hold": "a long hold (~30 frames) — walking across rooms",
+}
+
+
+class JevAgent(Agent):
+    """typesafe/jev decision model via the Command Code Provider API
+    (POST /provider/v1/systemone — direct HTTP, no CLI spawn). jev is not
+    a chat model: it takes typed questions and answers with probabilities.
+    Each step asks one `choice` question over the key set plus one over
+    hold duration, batched in a single request (they share one state).
+    Text-only, so run with --obs-mode state.
+
+    jev is deterministic — same input, same answer — so the state carries
+    anti-loop signals (step number, stuck_steps counting frames without
+    state change); identical states would otherwise loop forever.
+
+    Note: jev cannot write a natural-language inner monologue — the `why`
+    field records the decision trace (chosen key + probability spread)
+    instead. steps count as justified but read differently from VLM runs.
+
+    Env: COMMAND_CODE_API_KEY, UBENCH_MEMORY, UBENCH_JEV_MODEL."""
+
+    ENDPOINT = "https://api.commandcode.ai/provider/v1/systemone"
+
+    def __init__(self):
+        self.key = os.environ.get("COMMAND_CODE_API_KEY")
+        if not self.key:
+            raise SystemExit("JevAgent needs COMMAND_CODE_API_KEY")
+        self.model = os.environ.get("UBENCH_JEV_MODEL", "typesafe/jev-1.14.0")
+        self.endpoint = os.environ.get("UBENCH_JEV_ENDPOINT", self.ENDPOINT)
+        self.memory: list[dict] = []
+        self.memory_n = int(os.environ.get("UBENCH_MEMORY", "8"))
+        self.name = f"jev-{self.model.split('/')[-1]}"
+        self.step_count = 0
+        self._stuck = 0
+        self._last_sig = None
+
+    def _signature(self, st: dict):
+        return (st.get("room_name"), st.get("px"), st.get("py"),
+                st.get("dialogue"), st.get("choicer"), st.get("naming"),
+                st.get("charname"), st.get("sel_row"), st.get("sel_col"),
+                st.get("sel2"), st.get("plot"), st.get("in_battle"))
+
+    def _post(self, payload: dict) -> dict:
+        import urllib.request
+        req = urllib.request.Request(
+            self.endpoint, data=json.dumps(payload).encode(),
+            headers={"Authorization": f"Bearer {self.key}",
+                     "Content-Type": "application/json",
+                     "User-Agent": "benchtale/1.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode())
+
+    def act(self, obs: dict) -> dict:
+        st = _prune_state(obs.get("state") or {})
+        self.step_count += 1
+        sig = self._signature(st)
+        self._stuck = self._stuck + 1 if sig == self._last_sig else 0
+        self._last_sig = sig
+
+        payload = {
+            "model": self.model,
+            "state": {
+                "game": "Undertale — you are playing it. Goal: progress through the game, starting by naming the fallen human and entering the Ruins.",
+                "current": st,
+                "recent_actions": self.memory[-self.memory_n:],
+                "step": self.step_count,
+                "stuck_steps": self._stuck,
+            },
+            "questions": {
+                "key": {
+                    "type": "choice",
+                    "instructions": ("Which single key should the player press next to make progress in the game? "
+                                     "If stuck_steps is high, the current approach is failing — prefer a key that "
+                                     "differs from the dominant ones in recent_actions."),
+                    "criteria": _JEV_KEY_CRITERIA,
+                },
+                "hold": {
+                    "type": "choice",
+                    "instructions": "How long should that key be held down?",
+                    "criteria": _JEV_HOLD_CRITERIA,
+                },
+            },
+        }
+        try:
+            out = self._post(payload)
+            answers = out["answers"]
+        except Exception as e:
+            action = {"keys": {}, "hold_frames": 15,
+                      "why": f"(jev error: {e!r:.120} — holding still)"}
+            self.memory.append({"key": "wait", "err": True})
+            return action
+
+        key_a = answers.get("key", {})
+        hold_a = answers.get("hold", {})
+        key = key_a.get("choice", "wait")
+        if key not in _JEV_KEY_CRITERIA:
+            key = "wait"
+        hold = hold_a.get("choice", "short")
+        frames = {"tap": 4, "short": 12, "hold": 30}.get(hold, 12)
+
+        probs = key_a.get("probabilities") or {}
+        spread = ", ".join(f"{k}:{v:.2f}" for k, v in
+                           sorted(probs.items(), key=lambda kv: -kv[1])[:3])
+        conf = key_a.get("confidence")
+        why = (f"chose {key} (conf {conf:.2f}) — {spread}" if conf is not None
+               else f"chose {key} — {spread}")
+
+        keys = {} if key == "wait" else {key: True}
+        if key == "wait":
+            frames = min(frames, 15)
+        action = {"keys": keys, "hold_frames": frames, "why": why}
+        self.memory.append({"key": key, "hold": hold,
+                            "conf": round(conf or 0.0, 2)})
+        return action
+
+
+AGENTS = {"scripted": ScriptedConfirmAgent, "vlm": VLMAgent, "cmd": CmdCLiAgent,
+          "jev": JevAgent}
 
 
 def make_agent(name: str) -> Agent:

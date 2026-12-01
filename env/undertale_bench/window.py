@@ -39,4 +39,5 @@ def grab(rect: dict) -> np.ndarray:
     with mss.mss() as sct:
         shot = sct.grab({"left": rect["left"], "top": rect["top"],
                          "width": rect["width"], "height": rect["height"]})
-        return np.asarray(shot)[:, :, :3]
+        arr = np.asarray(shot)[:, :, :3]  # mss gives BGR; flip to RGB
+        return arr[:, :, ::-1]

@@ -55,11 +55,19 @@ python eval/run_eval.py --agent vlm --mode lite --steps 2000 --out runs/gpt4o_ru
 
 `--obs-mode` picks the difficulty tier, recorded in `result.json` for leaderboard comparability: `full` (screenshot + engine state, the default), `vision` (pixels only — VideoGameBench tier), `state` (textual state dump only — BALROG-text tier).
 
-### First recorded run
+### Recorded results
 
-`deepseek-v4.1-flash` (effort=low, `--obs-mode state`, 400 steps, ~1.7h): **score 0.0** — failed at the name-entry screen. It navigated the letter grid correctly and typed a name, but never toggled the confirm highlight, burning all 400 steps in `room_intromenu`. UI-navigation failures count as benchmark results, not bugs — the transcript is in `runs/ds41_run4/steps.jsonl`.
+| model | agent | steps | score | milestones | outcome |
+|---|---|---|---|---|---|
+| deepseek-v4.1-flash | vlm, obs-mode state | 400 | 0.0 | — | never left the naming screen |
+| deepseek-v4.1-flash | vlm, vision+reasoning solo | 400 | 0.0175 | game_start | first naming-screen pass ever (step 141), then soft-locked at Flowey — later proven a harness artifact (dropped input edges in lite mode) |
+| deepseek-v4.1-flash | vlm, vision+reasoning solo, **deterministic input** | 800 | **0.0526** | game_start, flowey_done, ruins_entry | first clean measurement: completed the full Flowey encounter and entered the Ruins; stuck for the last ~380 steps at the first lever puzzle — a genuine model failure in continuous 2D navigation with step-quantized movement |
 
-![The naming grid — the exact screen where the first run scored 0.0](docs/screens_namegrid.png)
+The third run is the reference measurement. Earlier runs measured a broken harness as much as the model: OS-level key injection raced the suspend/resume cycle of lite mode (dropped edges, phantom key-repeat). The fix removed OS injection entirely — input now flows only through the in-game bridge, verified deterministic (one press = exactly one cursor cell). Every failure in that run is attributable to the model alone, which is the point of the benchmark.
+
+A secondary line of experiments ran `typesafe/jev-1.14.0` (one-shot decision model) solo and hybrid with a deepseek leader across state/manual/vision tiers — all score 0.0, but with cleanly separated failure modes documented in `leaderboard/`: no planning capability means the confirm screen's right-then-z sequence is architecturally impossible for it. Failures are results.
+
+![The naming grid — the screen where the first run scored 0.0](docs/screens_namegrid.png)
 
 ## Legal
 

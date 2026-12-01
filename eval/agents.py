@@ -369,11 +369,14 @@ class JevAgent(Agent):
 
     def _post(self, payload: dict) -> dict:
         import urllib.request
+        headers = {"Authorization": f"Bearer {self.key}",
+                   "Content-Type": "application/json",
+                   "User-Agent": "benchtale/1.0"}
+        if payload.get("assets"):
+            headers["TypeSafe-Danger-Zone-Images"] = "true"
         req = urllib.request.Request(
             self.endpoint, data=json.dumps(payload).encode(),
-            headers={"Authorization": f"Bearer {self.key}",
-                     "Content-Type": "application/json",
-                     "User-Agent": "benchtale/1.0"})
+            headers=headers)
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.loads(r.read().decode())
 
@@ -384,22 +387,32 @@ class JevAgent(Agent):
         self._stuck = self._stuck + 1 if sig == self._last_sig else 0
         self._last_sig = sig
 
+        state = {
+            "game": "Undertale — you are playing it. Goal: progress through the game, starting by naming the fallen human and entering the Ruins.",
+            "manual": _JEV_MANUAL,
+            "current": st,
+            "recent_actions": self.memory[-self.memory_n:],
+            "step": self.step_count,
+            "stuck_steps": self._stuck,
+        }
+        assets = {}
+        b64 = _png_b64(obs.get("screen"))
+        if b64:
+            ref = f"screen-img-{self.step_count}"
+            state["screen"] = ref
+            assets[ref] = {"type": "image", "format": "png", "data_base64": b64}
+        key_instructions = ("Which single key should the player press next to make progress in the game? "
+                            "If stuck_steps is high, the current approach is failing — prefer a key that "
+                            "differs from the dominant ones in recent_actions.")
+        if b64:
+            key_instructions += " The image in `screen` shows exactly what the player sees right now — use it."
         payload = {
             "model": self.model,
-            "state": {
-                "game": "Undertale — you are playing it. Goal: progress through the game, starting by naming the fallen human and entering the Ruins.",
-                "manual": _JEV_MANUAL,
-                "current": st,
-                "recent_actions": self.memory[-self.memory_n:],
-                "step": self.step_count,
-                "stuck_steps": self._stuck,
-            },
+            "state": state,
             "questions": {
                 "key": {
                     "type": "choice",
-                    "instructions": ("Which single key should the player press next to make progress in the game? "
-                                     "If stuck_steps is high, the current approach is failing — prefer a key that "
-                                     "differs from the dominant ones in recent_actions."),
+                    "instructions": key_instructions,
                     "criteria": _JEV_KEY_CRITERIA,
                 },
                 "hold": {
@@ -409,6 +422,8 @@ class JevAgent(Agent):
                 },
             },
         }
+        if assets:
+            payload["assets"] = assets
         try:
             out = self._post(payload)
             answers = out["answers"]

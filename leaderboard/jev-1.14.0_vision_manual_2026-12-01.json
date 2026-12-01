@@ -1,0 +1,15 @@
+{
+  "model": "typesafe/jev-1.14.0 (decision model, vision+manual tier, via Command Code Provider API)",
+  "mode": "lite",
+  "score": 0.0,
+  "milestones_hit": [],
+  "milestone_frames": {},
+  "milestone_seconds": {},
+  "steps": 400,
+  "wall_clock_s": 420,
+  "deaths": 0,
+  "event_counts": {
+    "room": 2
+  },
+  "notes": "obs-mode=full (screenshot+state) + manual tier. First vision-capable run: jev reads the screen through TypeSafe image assets. Qualitatively the closest run yet \u2014 it discovered the bottom menu row of the naming screen (cursor observed at sel_row -1, never reached in state-only runs) and confidence rose (mean 0.34, max 0.89 vs 0.20/0.30 state-only). But it never finished: typed only partial names (CE at step 175), ended with an empty charname on the Quit option \u2014 caught in type/navigate/erase loops. down pressed only 3/400; right 148/400 (grid rows advance left-to-right). jev-1.14.0 still cannot sequence multi-step cursor plans. Score 0.0, never left room_intromenu. run dir: runs/jev_vision1"
+}

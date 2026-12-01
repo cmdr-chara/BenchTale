@@ -1,0 +1,15 @@
+{
+  "model": "typesafe/jev-1.14.0 (decision model, via Command Code Provider API)",
+  "mode": "lite",
+  "score": 0.0,
+  "milestones_hit": [],
+  "milestone_frames": {},
+  "milestone_seconds": {},
+  "steps": 400,
+  "wall_clock_s": 415.63,
+  "deaths": 0,
+  "event_counts": {
+    "room": 2
+  },
+  "notes": "obs-mode=state (text only; decision model \u2014 no inner monologue, why fields are decision traces). Cleared the intro legend in ~6 steps (vs ~150 for deepseek) but failed at name entry: typed a full 6-letter name (OQOQOQ), then kept pressing confirm on the letter grid instead of navigating to DONE \u2014 242/400 presses were enter (mean confidence 0.20). 400 steps in 7 min, ~15x faster wall-clock than the deepseek run; never left room_intromenu. run dir: runs/jev_run1"
+}

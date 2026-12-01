@@ -201,12 +201,16 @@ class VLMAgent(Agent):
                  "messages": [{"role": "user", "content": user_content}]})
             return "".join(b.get("text", "") for b in resp.get("content", []))
         # openai-compatible
+        payload = {"model": self.model, "max_tokens": 900,
+                   "messages": [{"role": "system", "content": _SYSTEM},
+                                {"role": "user", "content": user_content}]}
+        effort = os.environ.get("UBENCH_REASONING_EFFORT")
+        if effort:
+            payload["reasoning_effort"] = effort
         resp = self._post(
             f"{self.api_base}/chat/completions",
             {"Authorization": f"Bearer {self.api_key}"},
-            {"model": self.model, "max_tokens": 400,
-             "messages": [{"role": "system", "content": _SYSTEM},
-                          {"role": "user", "content": user_content}]})
+            payload)
         return resp["choices"][0]["message"]["content"]
 
     # -------------------------------------------------------------- agent

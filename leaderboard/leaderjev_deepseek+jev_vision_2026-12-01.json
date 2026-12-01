@@ -1,0 +1,15 @@
+{
+  "model": "leader: deepseek/deepseek-v4.1-flash + executor: typesafe/jev-1.14.0 (vision+manual tier)",
+  "mode": "lite",
+  "score": 0.0,
+  "milestones_hit": [],
+  "milestone_frames": {},
+  "milestone_seconds": {},
+  "steps": 400,
+  "wall_clock_s": 824,
+  "deaths": 0,
+  "event_counts": {
+    "room": 2
+  },
+  "notes": "Hybrid leader+executor run: deepseek-flash (vision) plans a micro-objective every 12 steps or when stuck; jev-1.14.0 executes key-by-key. Architecture validated \u2014 down presses rose 3 -> 60/400 vs jev-only, objectives coherent, cursor reached the bottom row repeatedly and the typed name changed across the run (Q -> Z), implying Done was reached at least once and then undone at the confirm screen. Root failure: leader perception \u2014 the 320px-wide downscaled screenshot made intro/title/naming screens hard to tell apart, and the leader issued advance-the-intro objectives while already on the naming grid. Score 0.0, never left room_intromenu. run dir: runs/leaderjev2"
+}

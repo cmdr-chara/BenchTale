@@ -472,6 +472,10 @@ class JevAgent(Agent):
                 self._queue.append({"key": k, "frames": frames, "i": i,
                                     "n": self.seq_len,
                                     "conf": ka.get("confidence") or 0.0})
+                if i < self.seq_len:
+                    self._queue.append({"key": "wait", "frames": 15, "i": i,
+                                        "n": self.seq_len,
+                                        "conf": 0.0})
                 confs.append(k)
 
         probs = key_a.get("probabilities") or {}
@@ -485,6 +489,8 @@ class JevAgent(Agent):
         if key == "wait":
             frames = min(frames, 15)
         if self.seq_len > 1 and self._queue:
+            self._queue.insert(0, {"key": "wait", "frames": 15, "i": 1,
+                                   "n": self.seq_len, "conf": 0.0})
             why += " | planned: " + ",".join([key] + confs)
         action = {"keys": keys, "hold_frames": frames, "why": why}
         self.memory.append({"key": key, "hold": hold,

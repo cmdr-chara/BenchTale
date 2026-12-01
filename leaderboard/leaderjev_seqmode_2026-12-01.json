@@ -1,0 +1,15 @@
+{
+  "model": "leader: deepseek/deepseek-v4.1-flash (vision, effort=low) + executor: typesafe/jev-1.14.0 \u2014 sequence mode (3-key atomic plans)",
+  "mode": "lite",
+  "score": 0.0,
+  "milestones_hit": [],
+  "milestone_frames": {},
+  "milestone_seconds": {},
+  "steps": 400,
+  "wall_clock_s": 315.28,
+  "deaths": 0,
+  "event_counts": {
+    "room": 2
+  },
+  "notes": "Sequence-mode run: jev plans 3 keys in one call, executed atomically with 15-frame waits between presses (so UI transitions can complete). The pipeline produced the correct z-on-Done -> right -> z confirm sequence at least once (seqrun2 steps 360-362) yet the run still fails: sequences are planned blind \u2014 when the confirm screen appears mid-plan the remaining queued keys land wrong, and when the plan is right the cursor is often a cell off (grid rows have uneven lengths, so column positions shift between rows). The naming screen demands reactive re-evaluation that atomic planning trades away. Also fixed en route: IPC deadlock (resume-before-write) and fullscreen activation via OS-level F4. Score 0.0, never left room_intromenu. run dir: runs/seqrun3"
+}

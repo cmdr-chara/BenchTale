@@ -152,22 +152,11 @@ class BridgeIPC:
                 time.sleep(0.01)
         else:
             raise TimeoutError("bench_cmd.txt locked by game")
-        # Menus/naming/choicer/dialogue read keyboard_check_pressed, which
-        # ignores the bridge's simulated presses. Mirror real OS key state:
-        # down-events for newly pressed keys, up-events for released ones, so
-        # edges span however long the game actually runs while the key is held.
-        pressed = {k for k, v in keys.items() if v}
-        new_presses = pressed - self._down_keys
-        releases = self._down_keys - pressed
-        self._down_keys = pressed
-        if new_presses or releases:
-            if not _game_foreground():
-                _focus_game()
-            if _game_foreground():
-                for k in sorted(new_presses):
-                    _os_key(k, True)
-                for k in sorted(releases):
-                    _os_key(k, False)
+        # No OS key injection: the bridge's sim path reaches every input
+        # callsite the game uses (verified on naming grid, choicer toggles and
+        # typewriter dialogue), while real keybd_event injection races the
+        # suspend/resume cycle and produces dropped edges and phantom
+        # key-repeat. Input is fully deterministic through the bridge alone.
         return self._seq
 
     def goto_room(self, room_name: str) -> int:

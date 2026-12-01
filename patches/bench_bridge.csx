@@ -74,13 +74,17 @@ if (!variable_global_exists(""bench_ev_init""))
 }
 
 // held keys: keyboard_key_press only simulates one frame in GMS1.4,
-// so re-press every frame while a key is held down
+// so re-press every frame while a key is held down. Unconditional on OS
+// state: the sim path reaches every keyboard_check/pressed callsite the
+// game uses (verified: naming grid, choicer toggles, typewriter advance),
+// and mixing in real OS key events produces doubled edges and phantom
+// key-repeat. Input must come from the commanded state alone.
 var _hi;
 for (_hi = 0; _hi < 16; _hi++)
 {
     if (global.bench_hon[_hi] == 1 && global.bench_hvk[_hi] != -1)
     {
-        if (!keyboard_check_direct(global.bench_hvk[_hi])) keyboard_key_press(global.bench_hvk[_hi]);
+        keyboard_key_press(global.bench_hvk[_hi]);
     }
 }
 
@@ -93,10 +97,23 @@ if (_tm != -1 && instance_exists(_tm))
 {
     with (_tm)
     {
+        // pin to the commanded key slots (deterministic), OR-ed with the real
+        // keyboard so manual play still works
         try_up = keyboard_check_direct(vk_up);
         try_down = keyboard_check_direct(vk_down);
         try_left = keyboard_check_direct(vk_left);
         try_right = keyboard_check_direct(vk_right);
+        var _pj;
+        for (_pj = 0; _pj < 16; _pj++)
+        {
+            if (global.bench_hon[_pj] == 1)
+            {
+                if (global.bench_hvk[_pj] == vk_up) try_up = 1;
+                if (global.bench_hvk[_pj] == vk_down) try_down = 1;
+                if (global.bench_hvk[_pj] == vk_left) try_left = 1;
+                if (global.bench_hvk[_pj] == vk_right) try_right = 1;
+            }
+        }
     }
 }
 

@@ -78,18 +78,25 @@ class UndertaleEnv(gym.Env):
         return self._rect["width"] >= sw * 0.95 and self._rect["height"] >= sh * 0.9
 
     def ensure_fullscreen(self) -> None:
-        """Undertale toggles fullscreen with F4; press it if the window is not covering the screen."""
+        """Undertale toggles fullscreen with F4; press it if the window is not covering the screen.
+        Uses a real OS key event: the bridge's injected keys never reach the
+        input channel the F4 handler reads."""
         if not self.fullscreen or not self._hwnd:
             return
         self._attach()
         if self._is_fullscreen():
             return
-        seq = self.ipc.send_keys({"f4": True})
-        self.ipc.wait_ack(seq)
-        self.ipc.wait_frames(10)
-        self.ipc.send_keys({"f4": False})
-        self.ipc.wait_frames(20)
+        from .ipc import _focus_game, _os_tap
+        self.resume()
+        _focus_game()
+        _os_tap("f4")
+        time.sleep(1.0)
         self._attach()
+        if not self._is_fullscreen():  # one retry — focus stealing can miss
+            _focus_game()
+            _os_tap("f4")
+            time.sleep(1.0)
+            self._attach()
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)

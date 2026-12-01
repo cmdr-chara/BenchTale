@@ -119,16 +119,24 @@ class UndertaleEnv(gym.Env):
 
         self.resume()  # resume first: a suspended game may hold bench_cmd.txt open
         time.sleep(0.02)
+        # Settle window: let the game pump 3 frames with all keys up before the
+        # press. keyboard_check_pressed is an edge compare against the previous
+        # processed frame — if the key is already down when the first post-resume
+        # frame pumps (because the previous step's release never got processed),
+        # no edge is ever seen and the press is silently dropped (~28% of
+        # presses before this fix). The settle frames guarantee a clean up-state
+        # baseline before every down-edge.
+        pre = self.ipc.send_keys(dict(NO_KEYS))
+        self.ipc.wait_ack(pre)
+        self.ipc.wait_frames(3)
         seq = self.ipc.send_keys(keys)
         self.ipc.wait_ack(seq)
         self.ipc.wait_frames(hold)
-        # Release all keys before pausing and let the game run 2 frames on the
-        # release, so the next step's presses are fresh keyboard_check_pressed
-        # edges. Without this, a key held across consecutive steps never
-        # re-triggers the OS tap and typewriter dialogue can never advance.
+        # Symmetric release window: 3 frames with keys up so the up-state is
+        # processed before the next step's press.
         rel = self.ipc.send_keys(dict(NO_KEYS))
         self.ipc.wait_ack(rel)
-        state = self.ipc.wait_frames(2)
+        state = self.ipc.wait_frames(3)
         self.pause()
 
         obs = self._obs(state)

@@ -48,8 +48,16 @@ def _os_key(key: str, down: bool) -> None:
     vk = _OS_VK.get(key)
     if vk is None:
         return
+    # Arrow keys are extended keys: without KEYEVENTF_EXTENDEDKEY (0x0001) the
+    # injected events do not register as real arrow presses in the game's raw
+    # input channel (keyboard_check_direct), which is exactly what Undertale's
+    # menu navigation reads. Letter keys work either way — this is why z always
+    # landed while most arrow presses were silently dropped.
+    flags = 0x0001 if key in ("up", "down", "left", "right") else 0
+    if not down:
+        flags |= 0x0002  # KEYEVENTF_KEYUP
     try:
-        ctypes.windll.user32.keybd_event(vk, 0, 0 if down else 2, 0)
+        ctypes.windll.user32.keybd_event(vk, 0, flags, 0)
     except Exception:
         pass
 

@@ -360,6 +360,8 @@ class JevAgent(Agent):
         self.step_count = 0
         self._stuck = 0
         self._last_sig = None
+        self.seq_len = int(os.environ.get("UBENCH_JEV_SEQ", "1"))
+        self._queue: list[dict] = []
 
     def _payload_state_extra(self) -> dict:
         return {}
@@ -390,6 +392,15 @@ class JevAgent(Agent):
         self._stuck = self._stuck + 1 if sig == self._last_sig else 0
         self._last_sig = sig
 
+        if self._queue:
+            item = self._queue.pop(0)
+            key = item["key"]
+            keys = {} if key == "wait" else {key: True}
+            action = {"keys": keys, "hold_frames": item["frames"],
+                      "why": f"seq {item['i']}/{item['n']}: {key} (planned, conf {item['conf']:.2f})"}
+            self.memory.append({"key": key, "seq": True})
+            return action
+
         state = {
             "game": "Undertale — you are playing it. Goal: progress through the game, starting by naming the fallen human and entering the Ruins.",
             "manual": _JEV_MANUAL,
@@ -410,21 +421,27 @@ class JevAgent(Agent):
                             "differs from the dominant ones in recent_actions.")
         if b64:
             key_instructions += " The image in `screen` shows exactly what the player sees right now — use it."
+        questions = {}
+        if self.seq_len > 1:
+            for i in range(1, self.seq_len + 1):
+                questions[f"key{i}"] = {
+                    "type": "choice",
+                    "instructions": (key_instructions.replace(
+                        "Which single key should the player press next",
+                        f"In the next sequence of {self.seq_len} presses, which key should be pressed "
+                        f"{'first' if i == 1 else 'second' if i == 2 else 'third' if i == 3 else str(i)+'th'}")),
+                    "criteria": _JEV_KEY_CRITERIA,
+                }
+        else:
+            questions["key"] = {"type": "choice", "instructions": key_instructions,
+                                "criteria": _JEV_KEY_CRITERIA}
+        questions["hold"] = {"type": "choice",
+                             "instructions": "How long should that key be held down?",
+                             "criteria": _JEV_HOLD_CRITERIA}
         payload = {
             "model": self.model,
             "state": state,
-            "questions": {
-                "key": {
-                    "type": "choice",
-                    "instructions": key_instructions,
-                    "criteria": _JEV_KEY_CRITERIA,
-                },
-                "hold": {
-                    "type": "choice",
-                    "instructions": "How long should that key be held down?",
-                    "criteria": _JEV_HOLD_CRITERIA,
-                },
-            },
+            "questions": questions,
         }
         if assets:
             payload["assets"] = assets
@@ -437,13 +454,25 @@ class JevAgent(Agent):
             self.memory.append({"key": "wait", "err": True})
             return action
 
-        key_a = answers.get("key", {})
+        key_a = answers.get("key") or answers.get("key1") or {}
         hold_a = answers.get("hold", {})
         key = key_a.get("choice", "wait")
         if key not in _JEV_KEY_CRITERIA:
             key = "wait"
         hold = hold_a.get("choice", "short")
         frames = {"tap": 4, "short": 12, "hold": 30}.get(hold, 12)
+
+        if self.seq_len > 1:
+            confs = []
+            for i in range(2, self.seq_len + 1):
+                ka = answers.get(f"key{i}", {})
+                k = ka.get("choice", "wait")
+                if k not in _JEV_KEY_CRITERIA:
+                    k = "wait"
+                self._queue.append({"key": k, "frames": frames, "i": i,
+                                    "n": self.seq_len,
+                                    "conf": ka.get("confidence") or 0.0})
+                confs.append(k)
 
         probs = key_a.get("probabilities") or {}
         spread = ", ".join(f"{k}:{v:.2f}" for k, v in
@@ -455,6 +484,8 @@ class JevAgent(Agent):
         keys = {} if key == "wait" else {key: True}
         if key == "wait":
             frames = min(frames, 15)
+        if self.seq_len > 1 and self._queue:
+            why += " | planned: " + ",".join([key] + confs)
         action = {"keys": keys, "hold_frames": frames, "why": why}
         self.memory.append({"key": key, "hold": hold,
                             "conf": round(conf or 0.0, 2)})
@@ -519,6 +550,7 @@ class LeaderJevAgent(JevAgent):
                 "model": self.leader_model,
                 "messages": [{"role": "user", "content": content}],
                 "max_tokens": 900,
+                "reasoning_effort": os.environ.get("UBENCH_LEADER_EFFORT", "low"),
             })
             txt = (out["choices"][0]["message"].get("content") or "").strip()
             return txt.splitlines()[0][:240] if txt else ""
@@ -527,9 +559,10 @@ class LeaderJevAgent(JevAgent):
 
     def act(self, obs: dict) -> dict:
         st = _prune_state(obs.get("state") or {})
-        need = (not self.objective or self.objective.startswith("(")
-                or self.step_count % self.leader_every == 0
-                or self._stuck >= 6)
+        need = (not self._queue
+                and (not self.objective or self.objective.startswith("(")
+                     or self.step_count % self.leader_every == 0
+                     or self._stuck >= 6))
         if need:
             self.objective = self._consult_leader(st, obs.get("screen"))
             self.objective_age = 0

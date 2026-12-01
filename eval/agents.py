@@ -493,24 +493,32 @@ class LeaderJevAgent(JevAgent):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.loads(r.read().decode())
 
-    def _consult_leader(self, st: dict) -> str:
+    def _consult_leader(self, st: dict, screen=None) -> str:
         prompt = (
-            "You are the strategy planner for an agent playing Undertale. You see the game state as JSON "
-            "and the recent key presses. Give ONE short micro-objective for the next few steps — a concrete "
-            "cursor/movement instruction executable with z/x/c and arrow keys only (e.g. 'move the cursor down "
-            "to the bottom row, then right onto Done, then press z'). One sentence, no explanation, no strategy "
-            "beyond what the state shows. Never reference guides or outside knowledge.\n"
+            "You are the strategy planner for an agent playing Undertale. You see the game screen, the game "
+            "state as JSON, and the recent key presses. Give ONE short micro-objective for the next few steps "
+            "— a concrete cursor/movement instruction executable with z/x/c and arrow keys only (e.g. 'move "
+            "the cursor down to the bottom row, then right onto Done, then press z'). One sentence, no "
+            "explanation, no strategy beyond what the screen and state show. Never reference guides or "
+            "outside knowledge.\n"
             f"manual: {_JEV_MANUAL}\n"
             f"state: {json.dumps(st)}\n"
             f"recent_actions: {json.dumps(self.memory[-self.memory_n:])}\n"
             f"stuck_steps: {self._stuck}\n"
             f"previous_objective: {self.objective or '(none)'}\n"
             "micro-objective:")
+        b64 = _png_b64(screen)
+        if b64:
+            content = [{"type": "text", "text": prompt},
+                       {"type": "image_url",
+                        "image_url": {"url": f"data:image/png;base64,{b64}"}}]
+        else:
+            content = prompt
         try:
             out = self._post_chat({
                 "model": self.leader_model,
-                "messages": [{"role": "user", "content": prompt}],
-                "max_tokens": 300,
+                "messages": [{"role": "user", "content": content}],
+                "max_tokens": 900,
             })
             txt = (out["choices"][0]["message"].get("content") or "").strip()
             return txt.splitlines()[0][:240] if txt else ""
@@ -523,7 +531,7 @@ class LeaderJevAgent(JevAgent):
                 or self.step_count % self.leader_every == 0
                 or self._stuck >= 6)
         if need:
-            self.objective = self._consult_leader(st)
+            self.objective = self._consult_leader(st, obs.get("screen"))
             self.objective_age = 0
         else:
             self.objective_age += 1

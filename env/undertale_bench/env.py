@@ -113,8 +113,9 @@ class UndertaleEnv(gym.Env):
         keys.update({k: bool(v) for k, v in action.get("keys", {}).items() if k in keys})
         hold = int(action.get("hold_frames", 1))
 
+        self.resume()  # resume first: a suspended game may hold bench_cmd.txt open
+        time.sleep(0.02)
         seq = self.ipc.send_keys(keys)
-        self.resume()
         self.ipc.wait_ack(seq)
         state = self.ipc.wait_frames(hold)
         self.pause()

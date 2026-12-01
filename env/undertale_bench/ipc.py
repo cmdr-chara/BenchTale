@@ -135,7 +135,7 @@ class BridgeIPC:
         lines += [f"{k} {1 if keys.get(k) else 0}" for k in KEY_NAMES]
         tmp = self.cmd_path.with_suffix(".tmp")
         body = "\n".join(lines) + "\n"
-        for _ in range(200):
+        for _ in range(1000):
             try:
                 tmp.write_text(body)
                 tmp.replace(self.cmd_path)
@@ -175,7 +175,7 @@ class BridgeIPC:
         lines += [f"{k} 0" for k in KEY_NAMES]
         tmp = self.cmd_path.with_suffix(".tmp")
         body = "\n".join(lines) + "\n"
-        for _ in range(200):
+        for _ in range(1000):
             try:
                 tmp.write_text(body)
                 tmp.replace(self.cmd_path)

@@ -183,7 +183,8 @@ class VLMAgent(Agent):
     def _post(self, url: str, headers: dict, payload: dict, timeout=120) -> dict:
         req = urllib.request.Request(
             url, data=json.dumps(payload).encode(),
-            headers={"Content-Type": "application/json", **headers})
+            headers={"Content-Type": "application/json",
+                     "User-Agent": "benchtale/1.0", **headers})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.loads(r.read())

@@ -148,7 +148,10 @@ def _extract_json(text: str) -> dict | None:
 def _sanitize_action(raw: dict | None) -> dict:
     if not isinstance(raw, dict):
         return {"keys": {}, "hold_frames": 10, "why": "(unparseable reply)"}
-    keys = {k: True for k, v in (raw.get("keys") or {}).items()
+    raw_keys = raw.get("keys")
+    if isinstance(raw_keys, list):  # models sometimes answer ["z"] instead of {"z": true}
+        raw_keys = {k: True for k in raw_keys}
+    keys = {k: True for k, v in (raw_keys or {}).items()
             if k in VALID_KEYS and v}
     hold = raw.get("hold_frames", 10)
     try:

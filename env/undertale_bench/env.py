@@ -32,11 +32,19 @@ from . import window as _window
 class UndertaleEnv(gym.Env):
     metadata = {"name": "undertale-bench", "fps": 30}
 
-    def __init__(self, mode: str = "lite", obs_screen: bool = True, fullscreen: bool = True):
+    def __init__(self, mode: str = "lite", obs_screen: bool = True, fullscreen: bool = True,
+                 step_frames: int = 1):
         assert mode in ("lite", "real-time")
         self.mode = mode
         self.obs_screen = obs_screen
         self.fullscreen = fullscreen
+        # Minimum game frames per step. In lite mode game time only passes
+        # while input is applied, so frame-driven events (typewriter text,
+        # bullet phases, cutscene timers) otherwise cost steps proportional
+        # to their real-time length — a tax no human player pays. Input timing
+        # is unchanged: keys are still held for exactly `hold_frames`; any
+        # remaining frames are passive game time after release.
+        self.step_frames = int(step_frames)
         self.ipc = BridgeIPC()
         self._hwnd = None
         self._pid = None
@@ -106,6 +114,12 @@ class UndertaleEnv(gym.Env):
         super().reset(seed=seed)
         self._attach()
         self.ipc.clear()
+        # force-resume regardless of our own _paused flag: a previous driver
+        # process may have died while holding the game suspended, and in that
+        # case _paused here is False but the OS-level suspend is still active.
+        if self._pid:
+            _suspend.resume(self._pid)
+            self._paused = False
         self.resume()
         self.ensure_fullscreen()
         state = self.ipc.wait_state()
@@ -120,7 +134,7 @@ class UndertaleEnv(gym.Env):
         self.resume()  # resume first: a suspended game may hold bench_cmd.txt open
         time.sleep(0.02)
         seq = self.ipc.send_keys(keys)
-        self.ipc.wait_ack(seq)
+        frame0 = self.ipc.wait_ack(seq)
         self.ipc.wait_frames(hold)
         # Release all keys before pausing and let the game run 3 frames on the
         # release, so the up-state baseline is processed and the next step's
@@ -128,6 +142,10 @@ class UndertaleEnv(gym.Env):
         rel = self.ipc.send_keys(dict(NO_KEYS))
         self.ipc.wait_ack(rel)
         state = self.ipc.wait_frames(3)
+        # top up passive game time to the step quantum (input already released)
+        elapsed = state["frame"] - frame0
+        if elapsed < self.step_frames:
+            state = self.ipc.wait_frames(self.step_frames - elapsed)
         self.pause()
 
         obs = self._obs(state)

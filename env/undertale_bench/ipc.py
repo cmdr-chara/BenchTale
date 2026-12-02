@@ -115,7 +115,11 @@ class BridgeIPC:
         self.ack_path = d / "bench_ack.txt"
         self.events_path = d / "bench_events.txt"
         self.timeout = timeout
-        self._seq = self._recover_seq()
+        # Time-based seq: in-game bench_seq only ever increases, and driver
+        # processes restart while the game keeps running (the ack file may be
+        # cleared by a fresh reset). Epoch seconds guarantee monotonicity
+        # across process restarts; within a process we increment from there.
+        self._seq = max(self._recover_seq(), int(time.time()))
         self._last_state_frame = -1
         self._down_keys: set[str] = set()
 
@@ -127,7 +131,11 @@ class BridgeIPC:
             return 0
 
     def clear(self) -> None:
-        for p in (self.state_path, self.cmd_path, self.ack_path, self.events_path):
+        # NOTE: ack_path is deliberately preserved — it is the only persistent
+        # record of the in-game bench_seq, and deleting it breaks seq recovery
+        # when re-attaching to a live game. Monotonicity is all that matters:
+        # a stale large seq is harmless on a fresh boot (game starts at -1).
+        for p in (self.state_path, self.cmd_path, self.events_path):
             try:
                 p.unlink()
             except FileNotFoundError:

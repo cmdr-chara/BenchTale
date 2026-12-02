@@ -97,6 +97,16 @@ rules, not game spoilers):
 emotions, hesitation, overthinking, regrets ("okay that spiked me, i almost
 died, careful now") — not technical notes. It is judged as part of the run.
 
+You also have a persistent notepad: add a "notes" field (string, max ~1500
+chars) to your JSON reply whenever you want to update it. Whatever you write
+there is shown back to you as "your_notes" on EVERY future turn — it never
+forgets, unlike the "recent" window which only covers your last few turns.
+Use it like a real player's mental map: where you have already been, what you
+already tried and ruled out, where important things are, what your current
+goal is. Rewrite it completely each time you update it (it replaces, not
+appends). If you notice yourself re-exploring a room you already cleared of
+secrets, that is exactly what the notepad is for.
+
 Play only from what you see and what the state tells you: no walkthrough
 knowledge, no wiki spoilers. Explore, read dialogue, figure it out.
 
@@ -176,8 +186,11 @@ def _sanitize_action(raw: dict | None) -> dict:
         hold = max(1, min(60, int(hold)))
     except (TypeError, ValueError):
         hold = 10
-    return {"keys": keys, "hold_frames": hold,
-            "why": str(raw.get("why") or "(no justification)")[:500]}
+    out = {"keys": keys, "hold_frames": hold,
+           "why": str(raw.get("why") or "(no justification)")[:500]}
+    if raw.get("notes") is not None:
+        out["notes"] = str(raw.get("notes"))[:1500]
+    return out
 
 
 class VLMAgent(Agent):
@@ -198,6 +211,7 @@ class VLMAgent(Agent):
             "gpt-4o" if self.provider == "openai" else "claude-sonnet-4-5-20250929")
         self.memory: list[dict] = []
         self.memory_n = int(os.environ.get("UBENCH_MEMORY", "8"))
+        self.notes = ""
         self.name = f"vlm-{self.model}"
 
     # -------------------------------------------------------------- http
@@ -248,6 +262,8 @@ class VLMAgent(Agent):
                                        "data": b64}})
         prompt = {"state": _prune_state(obs.get("state") or {}),
                   "recent": self.memory[-self.memory_n:]}
+        if getattr(self, "notes", ""):
+            prompt["your_notes"] = self.notes
         content.append({"type": "text", "text": json.dumps(prompt)})
 
         raw = None
@@ -266,6 +282,8 @@ class VLMAgent(Agent):
             return action
 
         action = _sanitize_action(raw)
+        if "notes" in action:  # persistent scratchpad: full rewrite each time, survives the memory window
+            self.notes = action["notes"]
         self.memory.append({"keys": sorted(action["keys"]),
                             "hold_frames": action["hold_frames"],
                             "why": action["why"]})

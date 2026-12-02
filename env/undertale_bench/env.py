@@ -9,6 +9,7 @@ Modes:
 """
 from __future__ import annotations
 
+import os
 import time
 
 import numpy as np
@@ -127,6 +128,13 @@ class UndertaleEnv(gym.Env):
         self.resume()
         self.ensure_fullscreen()
         state = self.ipc.wait_state()
+        # Wall-clock compression: everything in the game is frame-driven
+        # (input holds, typewriter, bullet patterns), so raising room_speed
+        # shrinks real time per step without changing game-frame economics.
+        speed = int(os.environ.get("UBENCH_GAME_SPEED", "0") or 0)
+        if speed and speed != 30:
+            self.ipc.send_cmd(f"speed {speed}")
+            state = self.ipc.wait_state()
         self.pause()
         return self._obs(state), {"state": state}
 

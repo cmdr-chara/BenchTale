@@ -1,0 +1,18 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "agent": "vlm (vision+reasoning solo, reactive step-by-step)",
+  "date": "2026-12-02",
+  "score": 0.05263157894736842,
+  "milestones_hit": [
+    "ruins:game_start",
+    "ruins:flowey_done",
+    "ruins:ruins_entry"
+  ],
+  "steps": 800,
+  "wall_clock_min": 85,
+  "obs_mode": "full (fullscreen screenshots + state, correct RGB after capture fix)",
+  "config": "deterministic bridge-only input, naming-screen semantics in system prompt, psychological inner monologue required",
+  "cost_usd": 0.6,
+  "failure_mode": "Same score as deepseek-v4.1-flash (0.0526, identical milestones) but a completely different path and personality. Naming passed in ~50 steps (chose the name 'Aqq'). Spent ~150 steps fascinated by the intro lore panels in room_area1 — re-reading them, quoting them — a curiosity-driven stall deepseek never showed. Survived the Flowey bullet sequence at full HP (20/20, zero deaths) and independently coined the same nickname for Toriel as deepseek: 'goat mom'. Genuine failure mode: catastrophic navigation inefficiency in room_ruins1 — 185+ steps unable to climb the stairs and exit the first Ruins room, while deepseek crossed the same room in 9 steps on the identical harness. Key distribution in ruins1: up 90, z 77 (z-mashing at walls instead of walking), 3% api-error dead steps. Verbose, over-cautious, second-guessing — the monologue shows constant re-planning ('Twenty-first act and progress is real: px 63 means my last left-hold actually carried me past the middle of the walkway'). Not a perception failure, not a harness failure: the positions change, the input is deterministic, the model simply cannot execute efficient navigation. Run ended at step 800 still in room_ruins1, plot 2.",
+  "notes": "run dir runs/glmflash1 (gitignored); transcript preserved in docs/transcripts/glmflash1_glm-5.3-flash_800_steps.jsonl. First run with correct RGB capture (fix cd96f55 predates it). Vision verified working via API smoke test before launch. A 3000-step follow-up run was launched the same night to test whether the navigation failure is budget-limited or architectural."
+}

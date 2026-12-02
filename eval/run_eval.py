@@ -59,6 +59,7 @@ def main() -> None:
                          "(VideoGameBench-tier), state = text dump only (BALROG-text tier)")
     ap.add_argument("--steps", type=int, default=500)
     ap.add_argument("--step-frames", type=int, default=1, help="minimum game frames per step; 30 ~ 1s of game time per step")
+    ap.add_argument("--battle-step-frames", type=int, default=None, help="quantum floor while in_battle (reflex granularity, e.g. 6)")
     ap.add_argument("--out", default="runs/latest")
     args = ap.parse_args()
 
@@ -66,7 +67,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     log_path = out / "steps.jsonl"
 
-    env = UndertaleEnv(mode=args.mode, obs_screen=True, step_frames=args.step_frames)
+    env = UndertaleEnv(mode=args.mode, obs_screen=True, step_frames=args.step_frames, battle_step_frames=args.battle_step_frames)
     agent = make_agent(args.agent)
     regs = _load_registries()
 

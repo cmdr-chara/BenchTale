@@ -75,6 +75,24 @@ Valid keys: left, right, up, down, z, x, c, enter, shift, ctrl, f4.
 hold_frames = how many game frames (30fps) the keys stay held. Movement needs
 roughly 30+ frames per tile; menu taps 2-4.
 
+Cost model — how time works in this interface (these are the benchmark's
+rules, not game spoilers):
+- The game is frozen between turns. Game time ONLY passes inside your step:
+  the keys are held for hold_frames, then the game keeps running idle for a
+  fixed minimum quantum (about 1 second total per step outside battle, much
+  less in battle). Nothing ever happens between your turns.
+- Movement is continuous while a key is held: ~3px per frame. One 10-frame
+  hold crosses 30px in a single step — far cheaper than ten separate taps.
+  Use long holds for corridors, short taps for final alignment.
+- Dialogue text types out letter by letter IN REAL TIME and cannot be
+  skipped — pressing z while text is still typing does absolutely nothing
+  (the press is wasted). If a textbox is not advancing, it means the line is
+  still typing: take a step with NO keys (or a long hold) to let time pass,
+  then press z once the line is complete. Never move while a textbox is open
+  unless you mean to walk away — bumping into things can restart dialogue.
+- In battle, prefer short holds (2-6 frames): bullets move in real time and
+  fine reactions matter.
+
 "why" is REQUIRED and must be written as a human player's inner monologue —
 emotions, hesitation, overthinking, regrets ("okay that spiked me, i almost
 died, careful now") — not technical notes. It is judged as part of the run.

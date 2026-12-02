@@ -205,7 +205,7 @@ class VLMAgent(Agent):
                  "messages": [{"role": "user", "content": user_content}]})
             return "".join(b.get("text", "") for b in resp.get("content", []))
         # openai-compatible
-        payload = {"model": self.model, "max_tokens": 900,
+        payload = {"model": self.model, "max_tokens": 1600,
                    "messages": [{"role": "system", "content": _SYSTEM},
                                 {"role": "user", "content": user_content}]}
         effort = os.environ.get("UBENCH_REASONING_EFFORT")
@@ -232,9 +232,16 @@ class VLMAgent(Agent):
                   "recent": self.memory[-self.memory_n:]}
         content.append({"type": "text", "text": json.dumps(prompt)})
 
-        try:
-            raw = _extract_json(self._call(content))
-        except Exception as e:  # API outage must not crash a scored run
+        raw = None
+        last_err = None
+        for _attempt in range(2):  # reasoning models sometimes return null content; one retry recovers most
+            try:
+                raw = _extract_json(self._call(content))
+                break
+            except Exception as e:
+                last_err = e
+        if raw is None:  # API outage must not crash a scored run
+            e = last_err
             action = {"keys": {}, "hold_frames": 15,
                       "why": f"(api error: {e!r:.120} — freezing a beat)"}
             self.memory.append(action)

@@ -1,0 +1,18 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "agent": "vlm (vision+reasoning solo, reactive step-by-step)",
+  "date": "2026-12-02",
+  "score": 0.05263157894736842,
+  "milestones_hit": [
+    "ruins:game_start",
+    "ruins:flowey_done",
+    "ruins:ruins_entry"
+  ],
+  "steps": 2791,
+  "wall_clock_min": 640,
+  "obs_mode": "full (fullscreen screenshots + state, correct RGB)",
+  "config": "deterministic bridge-only input, max_tokens 1600 + retry-once (api-error dead steps down from 14.6% to ~5%), psychological inner monologue required",
+  "cost_usd": 2.4,
+  "failure_mode": "3000-step budget run (operator-terminated at 2791 when the verdict was already certain). Identical score to the 800-step run: quadrupling the budget produced ZERO additional progress. plot frozen at 4.5 from step 1032 onward — 1760 consecutive steps in the same puzzle state. The stall decomposed post-mortem into one real model failure and one real benchmark artifact. Model failure: oscillating backtracking (ruins3->ruins2->ruins1 and back) and compulsive re-triggering of dialogue/signs, restarting Toriel's lecture each time. Benchmark artifact (since fixed): the typewriter advances only during input windows in lite mode, so Toriel's ~15-line lecture costs 150-200 steps versus zero for a human, and z during typing does nothing BY GAME DESIGN (no skip exists even for humans). Post-mortem verification with manual quantized input: the lever puzzle IS passable on this harness (plotswitch2 pulled, plot 4.5->5) and GLM had actually pulled plotswitch1 legitimately — its 'the switch actually worked' was true; it was halfway through the puzzle when the dialogue tax consumed the budget. Notable: monologue claims of lever success at step 1118 were accurate for switch1, but it never repeated the feat on switch2.",
+  "notes": "run dir runs/glm3kv2 (gitignored). This run motivated the step_frames time-quantum harness fix (commit 499a015) and the failure-mode decomposition documented in docs/. Key distribution last 500 steps: z 172, left 121, right 74, down 63, up 32 — heavy z-mashing at unresponsive typewriter text. Room distribution: room_ruins3 1864, room_ruins1 570, room_ruins2 128. Both landmark failures (deepseek 800-step, glm 2791-step) end at the same plot 4.5 wall — the lever puzzle is the current frontier of the benchmark."
+}

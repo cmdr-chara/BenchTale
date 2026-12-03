@@ -1,0 +1,18 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "agent": "vlm (vision+reasoning solo, reactive step-by-step, persistent notepad from step 1486)",
+  "date": "2026-12-03",
+  "score": 0.05263157894736842,
+  "milestones_hit": [
+    "ruins:game_start",
+    "ruins:flowey_done",
+    "ruins:ruins_entry"
+  ],
+  "steps": 2408,
+  "wall_clock_min": 570,
+  "obs_mode": "full (fullscreen screenshots + state, correct RGB)",
+  "config": "step-frames 30 overworld / 6 battle hybrid quantum, cost-model system prompt, persistent notepad added mid-run (operator intervention at step 1486), assisted continuation after VM restart (CONTINUE from plot-4.5 save)",
+  "cost_usd": 2.1,
+  "failure_mode": "First run on the corrected harness (time quantum + cost-model prompt). Qualitatively different play from v2: no typewriter thrashing, deliberate mid-type waits, z-whiff awareness, hp 20/20 with zero deaths throughout. Reached plot 4.5 at step 963 \u2014 first lever pulled cleanly \u2014 and entered the catacombs escort. The wall is now precisely localized at plot 4.5->5: the SECOND lever (plotswitch2 at x=592). Failure decomposed to spatial mislocalization: the model knew a second lever existed, walked the correct ledge, but estimated its position as x~550 from vision (~40px error vs the ~9-15px interaction window), swept x550 twice, found nothing, and concluded 'there is no second sparkle switch out here' \u2014 falsifying the correct object out of existence. It then oscillated between re-pressing the already-fired first lever (x392, can never fire again) and re-sweeping with the same wrong coordinates. The persistent notepad (added mid-run) eliminated blind re-testing of theories and inverted the oscillation into systematic hypothesis elimination, but could not substitute for vision-to-coordinate precision \u2014 memory is not navigation. Verdict: with harness artifacts removed, the frontier failure is genuine spatial reasoning under tight interact geometry.",
+  "notes": "Stitched run: glm3kv3 (1485 steps, plot 0->4.5) + glm3kv3b (393 steps, notepad intervention) + glm3kv3c (530 steps, post-restart continuation), run dirs gitignored. Harness-speed measurements from this session: API latency dominates step cost (~9.6s of ~13s with default reasoning effort; ~3.4s with effort=low); PNG screenshots cost ~nothing (pixel art compresses to 2-50KB). Toriel herself appears in ruins3 with the scripted 'Please press this switch' prompt \u2014 the model cleared her dialogue correctly per the cost model, then failed the geometry. Analysis in docs/HARNESS_TIMING.md."
+}

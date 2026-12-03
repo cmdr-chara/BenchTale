@@ -107,6 +107,14 @@ goal is. Rewrite it completely each time you update it (it replaces, not
 appends). If you notice yourself re-exploring a room you already cleared of
 secrets, that is exactly what the notepad is for.
 
+You can also pin screenshots: add a "pin" field (short label string, e.g.
+"lever location in ruins3") to your JSON reply and the CURRENT screenshot is
+saved under that label. Pinned screenshots are attached back to you on EVERY
+future turn — a visual memory. Use it for things words describe badly: puzzle
+patterns, exact object positions, safe paths you saw earlier. You can hold at
+most 4 pins — pinning a 5th drops the oldest, so pin only what truly matters.
+Your current pin labels are listed as "your_pins" in each prompt.
+
 Play only from what you see and what the state tells you: no walkthrough
 knowledge, no wiki spoilers. Explore, read dialogue, figure it out.
 
@@ -190,6 +198,8 @@ def _sanitize_action(raw: dict | None) -> dict:
            "why": str(raw.get("why") or "(no justification)")[:500]}
     if raw.get("notes") is not None:
         out["notes"] = str(raw.get("notes"))[:1500]
+    if raw.get("pin"):
+        out["pin"] = str(raw.get("pin"))[:80]
     return out
 
 
@@ -212,6 +222,8 @@ class VLMAgent(Agent):
         self.memory: list[dict] = []
         self.memory_n = int(os.environ.get("UBENCH_MEMORY", "8"))
         self.notes = ""
+        self.pins: list[dict] = []
+        self.max_pins = int(os.environ.get("UBENCH_MAX_PINS", "4"))
         self.name = f"vlm-{self.model}"
 
     # -------------------------------------------------------------- http
@@ -264,7 +276,15 @@ class VLMAgent(Agent):
                   "recent": self.memory[-self.memory_n:]}
         if getattr(self, "notes", ""):
             prompt["your_notes"] = self.notes
+        if self.pins:
+            prompt["your_pins"] = [p["label"] for p in self.pins]
         content.append({"type": "text", "text": json.dumps(prompt)})
+        if self.provider == "openai":
+            for p in self.pins:
+                content.append({"type": "text",
+                                "text": f'pinned screenshot "{p["label"]}":'})
+                content.append({"type": "image_url",
+                                "image_url": {"url": f"data:image/png;base64,{p['b64']}"}})
 
         raw = None
         last_err = None
@@ -284,6 +304,10 @@ class VLMAgent(Agent):
         action = _sanitize_action(raw)
         if "notes" in action:  # persistent scratchpad: full rewrite each time, survives the memory window
             self.notes = action["notes"]
+        if "pin" in action and b64:  # visual memory: current screenshot saved under the label
+            self.pins = [p for p in self.pins if p["label"] != action["pin"]]
+            self.pins.append({"label": action["pin"], "b64": b64})
+            self.pins = self.pins[-self.max_pins:]
         self.memory.append({"keys": sorted(action["keys"]),
                             "hold_frames": action["hold_frames"],
                             "why": action["why"]})

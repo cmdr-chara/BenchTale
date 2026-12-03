@@ -1,0 +1,20 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "agent": "vlm (vision+reasoning solo, reactive step-by-step, persistent notepad, reasoning_effort low)",
+  "date": "2026-12-03",
+  "score": 0.05263157894736842,
+  "milestones_hit": [
+    "ruins:game_start",
+    "ruins:flowey_done",
+    "ruins:ruins_entry"
+  ],
+  "steps": 2915,
+  "wall_clock_min": 600,
+  "obs_mode": "full (fullscreen screenshots + state, correct RGB)",
+  "config": "step-frames 30 overworld / 6 battle hybrid quantum, cost-model system prompt, persistent notepad, UBENCH_GAME_SPEED=90 wall-clock compression, reasoning_effort low",
+  "cost_usd": 2.0,
+  "failure_mode": "Clean full-boot run (no stitching, no intervention): the 4.5->5 lever wall confirmed as a genuine model limit, not a harness artifact. Pulled the first lever at step 1369 (plot 4.5) then never pulled the second: spent the remaining ~1500 steps oscillating between ruins1/ruins2/ruins3 behind Toriel. Same spatial mislocalization failure mode as the stitched glm3 run (~40px vision-to-coordinate error vs 9-15px interact windows) — the model knows a second lever exists (writes it in the notepad) but estimates it at the wrong x position, sweeps empty air, and concludes it does not exist. Zero deaths, zero random encounters entered (the escort-phase rooms it oscillated in are encounter-free). Notably slower early game than deepseek: 460 steps in room_area1 fighting a phantom — the stale '%%' tail in the msg field read as an undying textbox — before realizing it was stale data.",
+  "notes": "run dir runs/glm4_3000 (gitignored). Run terminated early at user direction (step 2915/3000, outcome already determined). room distribution: ruins3 1155, ruins1 774, area1 460, ruins2 302. Comparison with deepseek-v4.1-flash on identical harness: deepseek passed plot 5 at step 754 and reached max plot 9.8; glm never passed 4.5 in 2915 steps. Three independent glm runs (pre-fix, stitched, clean) all died at the same wall with the same failure signature — the strongest evidence yet that the lever wall measures a real spatial-precision gap in the model, since every harness artifact found along the way (typewriter tax, 8-turn memory, quantum timing) was fixed and re-tested.",
+  "optional_score": 0.0,
+  "deaths": 0
+}

@@ -39,7 +39,7 @@ docs/       DESIGN.md — architecture, metrics, related work
 
 ## Scoring
 
-`run_eval` scores every calibrated milestone across the whole game — Ruins (10+10), Snowdin (13+22), Waterfall (13+29), Hotland+CORE (13+25), New Home→endings (8+27), main-path plus optional/exploration ids — and classifies the route (neutral / pacifist / true pacifist / genocide) from flag state. Results land in `runs/<name>/result.json` with per-region breakdown and first-hit frames.
+`run_eval` scores every calibrated milestone across the whole game — Ruins (12+10), Snowdin (13+22), Waterfall (13+29), Hotland+CORE (13+25), New Home→endings (8+27), main-path plus optional/exploration ids — and classifies the route (neutral / pacifist / true pacifist / genocide) from flag state. Results land in `runs/<name>/result.json` with per-region breakdown, first-hit frames and measured token usage.
 
 ## VLM agent
 
@@ -48,24 +48,39 @@ docs/       DESIGN.md — architecture, metrics, related work
 ```
 UBENCH_PROVIDER=openai   UBENCH_API_BASE=https://api.openai.com/v1
 UBENCH_API_KEY=...       UBENCH_MODEL=gpt-4o
-python eval/run_eval.py --agent vlm --mode lite --steps 2000 --out runs/gpt4o_run
+python eval/run_eval.py --agent vlm --mode lite --obs-mode full \
+  --steps 3000 --step-frames 30 --battle-step-frames 6 --out runs/gpt4o_run
 ```
 
 `UBENCH_PROVIDER=anthropic` + `UBENCH_API_BASE=https://api.anthropic.com` works the same.
 
 `--obs-mode` picks the difficulty tier, recorded in `result.json` for leaderboard comparability: `full` (screenshot + engine state, the default), `vision` (pixels only — VideoGameBench tier), `state` (textual state dump only — BALROG-text tier).
 
+### Harness v2 — what the agent gets
+
+- **Cost-model prompt**: the system prompt explains the benchmark's time rules — the game freezes between turns, movement is continuous per held frame, typewriter dialogue types in real time and cannot be skipped. Without this, models burn hundreds of steps mashing confirm into half-typed lines.
+- **Step quantum**: `--step-frames 30` outside battle (~1s of game time per step); in battle the quantum drops to `--battle-step-frames 6` *only while there is something to dodge* (myfight=1 or live bullets) — menu/ACT phases use the cheap overworld quantum.
+- **Persistent notepad**: the model can rewrite a `notes` field every turn; it survives outside the 8-turn episodic memory window (`UBENCH_MEMORY`).
+- **Visual memory (pins)**: `"pin": "<label>"` saves the current screenshot; up to 4 pinned screenshots (`UBENCH_MAX_PINS`) are re-attached to every future prompt — the cure for spatial mislocalization, since puzzle patterns and object positions are re-inspectable instead of described in words.
+- **Interactable coordinates**: the bridge exports `objs` — exact positions of levers, save points, doors and signs in the current room. This is perception, not walkthrough data: a human player *sees* where the lever is; a VLM estimates it with ~40px of error against 9-15px interaction windows.
+- **Zoom**: `"zoom": true` requests a full-resolution screenshot next turn (default is downscaled for speed).
+- **Wall-clock compression**: `UBENCH_GAME_SPEED=90` triples the game clock — everything in GameMaker is frame-driven, so step economics are unchanged while real time per run shrinks 3x.
+- **`UBENCH_REASONING_EFFORT=low`**: supported providers only; cuts reasoning-token latency ~3x. Recorded in leaderboard entries — low measures gut play, default measures deliberate play, and the two tiers are not comparable.
+- **Token accounting**: per-step usage in `steps.jsonl`, cumulative in `result.json`. Cost on the leaderboard is measured, not estimated.
+
+`tools/checkpoint.py` snapshots/restores the game's own save files for failure analysis (`save`/`load`/`list`). Checkpoint-booted runs are declared as such and are not comparable to full-boot scored runs.
+
 ### Recorded results
 
-| model | agent | steps | score | milestones | outcome |
-|---|---|---|---|---|---|
-| deepseek-v4.1-flash | vlm, obs-mode state | 400 | 0.0 | — | never left the naming screen |
-| deepseek-v4.1-flash | vlm, vision+reasoning solo | 400 | 0.0175 | game_start | first naming-screen pass ever (step 141), then soft-locked at Flowey — later proven a harness artifact (dropped input edges in lite mode) |
-| deepseek-v4.1-flash | vlm, vision+reasoning solo, **deterministic input** | 800 | **0.0526** | game_start, flowey_done, ruins_entry | first clean measurement: completed the full Flowey encounter and entered the Ruins; stuck for the last ~380 steps at the first lever puzzle — a genuine model failure in continuous 2D navigation with step-quantized movement |
+| model | steps | score | max plot | outcome |
+|---|---|---|---|---|
+| deepseek-v4.1-flash | 3000 | **0.0877** | **9.8** | the reference frontier: first model ever to break the 4.5→5 lever wall (step 754). Completed Toriel's escort, the dummy and independence; died 3 times to random encounters, then showed emergent item use (ate Monster Candy at 1hp) and deliberate MERCY/Spare/Flee play. Finally stalled ~1300 steps in the leaf-pattern puzzle room — the memory-puzzle the benchmark was designed around |
+| z-ai/glm-5.3-flash | 2915 | 0.0526 | 4.5 | clean full-boot run: pulled the first lever (step 1369), never the second — knows it exists (writes it in the notepad) but mislocalizes it ~40px against a 9-15px interaction window, sweeps empty air, concludes it doesn't exist. Three independent glm runs died at the same wall with the same signature |
+| inclusionai/ling-3.1-flash | — | unrunnable | — | two independent blocks: no vision through the provider in any format, and empty completions against the real system prompt (35-90s of reasoning, zero output). Documented as incompatible, not incompetent |
 
-The third run is the reference measurement. Earlier runs measured a broken harness as much as the model: OS-level key injection raced the suspend/resume cycle of lite mode (dropped edges, phantom key-repeat). The fix removed OS injection entirely — input now flows only through the in-game bridge, verified deterministic (one press = exactly one cursor cell). Every failure in that run is attributable to the model alone, which is the point of the benchmark.
+The deepseek run is the reference measurement. Everything before it measured a broken harness as much as the model: OS-level key injection raced the suspend/resume cycle (dropped edges), the typewriter tax burned hundreds of steps, 8-turn memory reset the mental map every room transition. Each artifact was found by watching models fail, fixed, and re-tested — the harness-v2 section above is the scar tissue. What remains is attributable to the models alone, which is the point of the benchmark.
 
-A secondary line of experiments ran `typesafe/jev-1.14.0` (one-shot decision model) solo and hybrid with a deepseek leader across state/manual/vision tiers — all score 0.0, but with cleanly separated failure modes documented in `leaderboard/`: no planning capability means the confirm screen's right-then-z sequence is architecturally impossible for it. Failures are results.
+Failures are results: a model that cannot pass the naming screen, cannot perceive a lever, or cannot emit text at all is a measurement, not a bug. Full per-run analysis lives in `leaderboard/`.
 
 ![The naming grid — the screen where the first run scored 0.0](docs/screens_namegrid.png)
 

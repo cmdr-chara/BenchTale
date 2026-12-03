@@ -74,6 +74,10 @@ MILESTONES = [
     ("game_start",      "Named the fallen human, first playable room",  lambda s: _room(s, "room_area1"),           "calibrated"),
     ("flowey_done",     "Flowey encounter resolved",                    lambda s: _plot_ge(s, 1),                   "calibrated"),
     ("ruins_entry",     "Toriel led you into the Ruins",                lambda s: _room(s, "room_ruins1"),          "calibrated"),
+    # Fine-grained shaping for the lever puzzle — the benchmark's documented
+    # spatial-precision wall. 4.5 = first plotswitch pulled, 5 = second.
+    ("first_lever",     "First tutorial switch pulled (plot 4.5)",      lambda s: _plot_ge(s, 4.5),                 "calibrated"),
+    ("lever_puzzle",    "Second switch pulled, spike path open (plot 5)", lambda s: _plot_ge(s, 5),                 "calibrated"),
     ("dummy_encounter", "The Dummy (Toriel's demo fight) resolved",     lambda s: _plot_ge(s, 7),                   "calibrated"),
     ("escort_done",     "Hand-holding done, free-roam Ruins",           lambda s: _plot_ge(s, 9),                   "calibrated"),
     ("napstablook",     "Napstablook encounter resolved",               lambda s: _plot_ge(s, 11) or _flag(s, 45, 5), "calibrated"),

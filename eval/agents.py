@@ -24,6 +24,7 @@ import io
 import json
 import os
 import re
+import time
 import urllib.request
 import urllib.error
 
@@ -115,6 +116,18 @@ patterns, exact object positions, safe paths you saw earlier. You can hold at
 most 4 pins — pinning a 5th drops the oldest, so pin only what truly matters.
 Your current pin labels are listed as "your_pins" in each prompt.
 
+Screenshots are downscaled for speed. If you need to read fine detail (small
+text, a tiny object, a pattern), add "zoom": true to your JSON reply and the
+NEXT turn's screenshot will be full resolution. Use it sparingly — it costs
+more tokens.
+
+The state may include "objs": positions of interactable objects in the room
+(levers, save points, doors, signs) as name|x|y entries, in the same pixel
+coordinates as your own px/py. This is perception, not a walkthrough — a
+human player sees where these things are. Use it to aim your approach instead
+of estimating positions from pixels: get close (within ~10px horizontally),
+face the object, then tap z.
+
 Play only from what you see and what the state tells you: no walkthrough
 knowledge, no wiki spoilers. Explore, read dialogue, figure it out.
 
@@ -145,10 +158,15 @@ def _prune_state(st: dict) -> dict:
               "plot", "in_battle", "battlegroup", "dialogue", "choicer",
               "choice", "interact", "msg", "kills", "soul_x", "soul_y",
               "monsterhp", "at", "df", "naming", "charname", "sel_row",
-              "sel_col", "sel2", "sel"):
+              "sel_col", "sel2", "sel", "objs"):
         v = st.get(k)
         if v is not None and v != "" and v != "None":
             keep[k] = v
+    # "msg" is the writer's text buffer: it stays populated after the textbox
+    # closes, which models read as an undying dialogue (glm4 lost 460 steps
+    # fighting this phantom). Only surface it while a textbox is actually open.
+    if "msg" in keep and not keep.get("dialogue") and not keep.get("in_battle"):
+        del keep["msg"]
     flags = st.get("flags_csv")
     if flags:
         nz = {i: v for i, v in enumerate(str(flags).split(",")) if v not in ("0", "")}
@@ -200,6 +218,8 @@ def _sanitize_action(raw: dict | None) -> dict:
         out["notes"] = str(raw.get("notes"))[:1500]
     if raw.get("pin"):
         out["pin"] = str(raw.get("pin"))[:80]
+    if raw.get("zoom"):
+        out["zoom"] = True
     return out
 
 
@@ -224,6 +244,9 @@ class VLMAgent(Agent):
         self.notes = ""
         self.pins: list[dict] = []
         self.max_pins = int(os.environ.get("UBENCH_MAX_PINS", "4"))
+        self.usage: dict = {}
+        self._last_usage: dict | None = None
+        self._zoom_next = False
         self.name = f"vlm-{self.model}"
 
     # -------------------------------------------------------------- http
@@ -259,6 +282,13 @@ class VLMAgent(Agent):
             f"{self.api_base}/chat/completions",
             {"Authorization": f"Bearer {self.api_key}"},
             payload)
+        u = resp.get("usage") or {}
+        self._last_usage = {
+            "prompt": u.get("prompt_tokens"), "completion": u.get("completion_tokens"),
+            "reasoning": (u.get("completion_tokens_details") or {}).get("reasoning_tokens")}
+        for k, v in self._last_usage.items():
+            if v:
+                self.usage[k] = self.usage.get(k, 0) + v
         return resp["choices"][0]["message"]["content"]
 
     # -------------------------------------------------------------- agent
@@ -268,6 +298,13 @@ class VLMAgent(Agent):
         if b64 and self.provider == "openai":
             content.append({"type": "image_url",
                             "image_url": {"url": f"data:image/png;base64,{b64}"}})
+        # full-res screenshot next turn if the model asked for a zoom
+        if getattr(self, "_zoom_next", False):
+            zb64 = _png_b64(obs.get("screen"), max_w=9999)
+            if zb64 and self.provider == "openai" and len(content) >= 1:
+                content[0] = {"type": "image_url",
+                              "image_url": {"url": f"data:image/png;base64,{zb64}"}}
+            self._zoom_next = False
         elif b64:
             content.append({"type": "image",
                             "source": {"type": "base64", "media_type": "image/png",
@@ -288,12 +325,14 @@ class VLMAgent(Agent):
 
         raw = None
         last_err = None
-        for _attempt in range(2):  # reasoning models sometimes return null content; one retry recovers most
+        for attempt in range(3):  # reasoning models sometimes return null content; retries+backoff recover most
             try:
                 raw = _extract_json(self._call(content))
                 break
             except Exception as e:
                 last_err = e
+                if attempt < 2:
+                    time.sleep(2 + attempt * 4)  # brief backoff: CC degrades in bursts, burning a step per error is unfair
         if raw is None:  # API outage must not crash a scored run
             e = last_err
             action = {"keys": {}, "hold_frames": 15,
@@ -308,6 +347,10 @@ class VLMAgent(Agent):
             self.pins = [p for p in self.pins if p["label"] != action["pin"]]
             self.pins.append({"label": action["pin"], "b64": b64})
             self.pins = self.pins[-self.max_pins:]
+        if action.get("zoom"):
+            self._zoom_next = True
+        if self._last_usage:  # per-step token usage lands in the jsonl row for cost analysis
+            action["usage"] = self._last_usage
         self.memory.append({"keys": sorted(action["keys"]),
                             "hold_frames": action["hold_frames"],
                             "why": action["why"]})

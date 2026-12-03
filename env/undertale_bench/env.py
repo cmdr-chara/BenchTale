@@ -157,7 +157,15 @@ class UndertaleEnv(gym.Env):
         # top up passive game time to the step quantum (input already released)
         quantum = self.step_frames
         if self.battle_step_frames is not None and state.get("in_battle") in (1, True, "1"):
-            quantum = self.battle_step_frames
+            # Reflex granularity only when something needs dodging: bullet-hell
+            # phase (myfight=1) or live projectiles on screen. Menu/ACT/dialogue
+            # phases of battle get the cheap overworld quantum — a 30-frame step
+            # there is just as safe and 5x faster.
+            mf = state.get("myfight")
+            blt = state.get("blt")
+            dodging = mf in (1, "1") or (blt not in (None, "", "[]", []))
+            if dodging or mf is None:
+                quantum = self.battle_step_frames
         elapsed = state["frame"] - frame0
         if elapsed < quantum:
             state = self.ipc.wait_frames(quantum - elapsed)

@@ -127,7 +127,10 @@ def main() -> None:
                 "plot": st.get("plot"), "hp": st.get("hp"),
                 "in_battle": st.get("in_battle"), "msg": (st.get("msg") or "")[:200],
                 "events": evs, "milestones": new_ms,
+                "usage": action.get("usage"),
             }) + "\n")
+            if i % 25 == 0:  # crash-safe progress: buffered rows otherwise flush in big batches
+                log.flush()
 
     env.close()
 
@@ -154,6 +157,7 @@ def main() -> None:
         "event_counts": event_counts,
         "score": main_hits / main_total if main_total else 0.0,
         "optional_score": opt_hits / opt_total if opt_total else 0.0,
+        "token_usage": getattr(agent, "usage", None),
     }
     (out / "result.json").write_text(json.dumps(result, indent=2))
     print(json.dumps(result, indent=2))

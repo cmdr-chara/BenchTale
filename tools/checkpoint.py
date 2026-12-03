@@ -19,7 +19,7 @@ from pathlib import Path
 
 APPDATA = Path.home() / "AppData/Local/UNDERTALE"
 CKPT_DIR = Path(__file__).resolve().parent.parent / "runs" / "checkpoints"
-GAME_DIR = Path("/c/Program Files (x86)/Steam/steamapps/common/Undertale")
+GAME_DIR = Path(r"C:/Program Files (x86)/Steam/steamapps/common/Undertale")
 FILES = ["file0", "file9", "undertale.ini"]
 
 

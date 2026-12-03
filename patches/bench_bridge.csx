@@ -436,6 +436,27 @@ with (all)
     }
 }
 s += ""]"";
+// interactable object positions in the current room — the exact coordinates
+// the player character must reach to use them. This is positional perception
+// (everything here is visible on screen), not walkthrough knowledge: a human
+// player sees where the lever is, a VLM estimates it with ~40px of error.
+var obv = """";
+var on2 = 0;
+with (all)
+{
+    if (on2 < 12)
+    {
+        var nm2 = object_get_name(object_index);
+        if (string_pos(""obj_plotswitch"", nm2) == 1 || string_pos(""obj_savepoint"", nm2) == 1
+            || string_pos(""obj_door"", nm2) == 1 || string_pos(""obj_signpost"", nm2) == 1
+            || string_pos(""obj_pedestal"", nm2) == 1)
+        {
+            obv += nm2 + ""|"" + string(round(x)) + ""|"" + string(round(y)) + "";"";
+            on2 += 1;
+        }
+    }
+}
+if (obv != """") s += "","" + q + ""objs"" + q + "":"" + q + obv + q;
 // intro menu / naming screen state — grid cursor + name buffer, so text-mode
 // agents (no screenshot) can navigate the letter grid.
 var im = asset_get_index(""obj_intromenu"");

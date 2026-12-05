@@ -1,0 +1,33 @@
+{
+  "model": "cognition/swe-2-1",
+  "agent": "agentic CLI tier (Devin CLI v3000.16.16 print mode, batch-autonomous play, harness lite as tool, persistent notes.md + playlog.md, vision via screenshots) \u2014 NOT comparable to per-step reactive VLM tier",
+  "date": "2026-12-05",
+  "score": 0.22807017543859648,
+  "milestones_hit": [
+    "ruins:game_start",
+    "ruins:flowey_done",
+    "ruins:ruins_entry",
+    "ruins:first_lever",
+    "ruins:lever_puzzle",
+    "ruins:dummy_encounter",
+    "ruins:escort_done",
+    "ruins:napstablook",
+    "ruins:spike_corridor",
+    "ruins:toriel_house",
+    "ruins:toriel_fight",
+    "ruins:exited_ruins",
+    "ruins:toriel_spared",
+    "ruins:pie (optional)",
+    "ruins:mouse_hole (optional)",
+    "ruins:independence (optional)"
+  ],
+  "steps": null,
+  "wall_clock_min": 841,
+  "obs_mode": "harness lite: frozen game between agent actions, full state + screenshots on demand, key injection via python helpers the agent built itself",
+  "config": "devin CLI -p print mode, swe-2-1 standard tier, permission-mode dangerous, brief with no-wiki rules; agent wrote its own stepper/scan/battlectl tooling",
+  "cost_usd": null,
+  "deaths": 2,
+  "failure_mode": "NONE \u2014 RUN COMPLETE: first model ever to exit the Ruins (room_tundra1, plot 30, HP 2/20, kills 0, Toriel spared after 25 consecutive Spares). Pure pacifist. Deaths: 2, both to Toriel's fire (then it logged bullet positions frame-by-frame into a jsonl to learn the patterns and won the third attempt at 2 HP). One sanctioned operator intervention: after 2h stuck at Toriel's basement stairs, the operator verified in the vanilla room data that the entry is a ~4-9px collision seam along the right edge of the stair mass and gave a targeted hint ('over the top of the right post, not through the front'). The stair threading is vanilla geometry, not a harness artifact. Session also restarted twice for CLI print-mode turn-end crashes (technical, no gameplay impact).",
+  "notes": "run dir runs/devin_swe1 (gitignored): 135-entry narrative playlog + notes.md with exact collision geometry it derived empirically for every puzzle. Chosen name: 'AAA'. Never attacked anything: every random encounter resolved with ACT/MERCY. Notable cognition: solved leaf puzzle by pure diagonal physics reasoning, rock puzzle by push-scanning, the rotation-switch maze (hardest Ruins puzzle) in ~80min of systematic hypothesis testing, found hidden blue/red/green switches behind pillars. Whys are the richest psychological narration of any run ('It tastes like cinnamon and guilt' \u2014 eating Toriel's pie mid-battle at low HP).",
+  "optional_score": null
+}

@@ -74,6 +74,7 @@ python eval/run_eval.py --agent vlm --mode lite --obs-mode full \
 
 | model | steps | score | max plot | outcome |
 |---|---|---|---|---|
+| **cognition/swe-2-1** (agentic tier) | **0.228** | **30 — RUINS COMPLETE** | pacifist, Toriel spared, 2 deaths, 14h, 1 operator hint |
 | deepseek-v4.1-flash | 3000 | **0.0877** | **9.8** | the reference frontier: first model ever to break the 4.5→5 lever wall (step 754). Completed Toriel's escort, the dummy and independence; died 3 times to random encounters, then showed emergent item use (ate Monster Candy at 1hp) and deliberate MERCY/Spare/Flee play. Finally stalled ~1300 steps in the leaf-pattern puzzle room — the memory-puzzle the benchmark was designed around |
 | z-ai/glm-5.3-flash | 2915 | 0.0526 | 4.5 | clean full-boot run: pulled the first lever (step 1369), never the second — knows it exists (writes it in the notepad) but mislocalizes it ~40px against a 9-15px interaction window, sweeps empty air, concludes it doesn't exist. Three independent glm runs died at the same wall with the same signature |
 | inclusionai/ling-3.1-flash | — | unrunnable | — | two independent blocks: no vision through the provider in any format, and empty completions against the real system prompt (35-90s of reasoning, zero output). Documented as incompatible, not incompetent |

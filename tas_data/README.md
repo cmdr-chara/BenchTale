@@ -73,11 +73,24 @@ Refinable later with content-based verification at sharp transitions
 Don't extract PNGs in bulk (134k frames). Decode on demand with cv2 using
 `align_index.npy` as the frame index. The game area is the native 640x480.
 
+## Multi-Route TAS Catalog (`catalog.json` + `movies/`)
+
+To cover all major Undertale routes and boss/dodging patterns (not just a single True Pacifist trajectory), `tas_data/catalog.json` and `tas_data/movies/` now include parsed 10-bit multi-hot action matrices (`.csv.gz`, same `L,U,R,D,z,x,c,enter,shift,ctrl` schema at 30 fps) from **5 published TASVideos movies** totaling **1,200,926 frames**:
+
+| Movie | Category | Authors | Duration | Frames | Active % | Action Changes | Glitchless | Actions File | Video Encode (archive.org / YouTube) |
+|---|---|---|---:|---:|---:|---:|---|---|---|
+| [4043M](https://tasvideos.org/4043M) | True Pacifist | LucasWills | 1:20:04 | 144,129 | 73.3% | 51,166 | No | `tpe_actions.npz` + `dataset/labels.csv` | [MKV](https://archive.org/download/undertale-tas-truepacifist-lucaswills/undertale-tas-truepacifist-lucaswills.mkv) / [YT](https://www.youtube.com/watch?v=Ungi8snUh8E) |
+| [4539M](https://tasvideos.org/4539M) | Neutral ending | OceanBagel | 48:52 | 175,917 | 81.6% | 20,629 | No | `movies/neutral_4539M_actions.csv.gz` | [MKV](https://archive.org/download/undertale-tas-neutral-oceanbagel/undertale-tas-neutral-oceanbagel.mkv) / [YT](https://www.youtube.com/watch?v=ogobq3zCv3U) |
+| [6509M](https://tasvideos.org/6509M) | **True Pacifist (glitchless)** | Svool_Gsviv_, hyasynthesized, duuuuude5 | 1:42:12 | 203,060 | 31.5% | 18,736 | **Yes** | `movies/tpe_glitchless_6509M_actions.csv.gz` | [MP4](https://archive.org/download/undertale-tas-pacifist_glitchless-svoolgsviv_chair547_duuuuude5/undertale-tas-pacifist_glitchless-svoolgsviv_chair547_duuuuude5.mp4) / [YT](https://www.youtube.com/watch?v=ztxDV_rnyJw) |
+| [6965M](https://tasvideos.org/6965M) | **Genocide ending** (Undyne the Undying + Sans) | duuuuude5, hyasynthesized | 56:34 | 101,853 | 30.5% | 6,863 | No | `movies/genocide_6965M_actions.csv.gz` | [MP4](https://archive.org/download/undertale-tas-genocideending-duuuuude5_hyasynthesized/undertale-tas-genocideending-duuuuude5_hyasynthesized.mp4) / [YT](https://www.youtube.com/watch?v=fRkjuVCjj4A) |
+| [5745M](https://tasvideos.org/5745M) | **All Major Endings** (10 endings) | OceanBagel et al. | 3:58:22 | 575,967 | 40.0% | 67,105 | No | `movies/all_major_endings_5745M_actions.csv.gz` | [MP4](https://archive.org/download/undertale-ame-oceanbagelsvool_gsviv_duuuuude5bluemushroom64chair/undertale-ame-oceanbagel%2Csvool_gsviv_%2Cduuuuude5%2Cbluemushroom64%2Cchair.mp4) / [YT](https://www.youtube.com/watch?v=ITWwdEQ6pI0) |
+
+> **Selective frame extraction**: instead of dumping 134k+ JPEGs, use `scripts/extract_tas_frames.py` to extract only the frames referenced by your SFT JSONL or action-change transitions from any downloaded encode.
+
 ## Also downloaded
 
 - `tpeg_merged.ltm` — hyasynthesized's updated TPEG submission (203,060 frames,
-  1:42:11, libTAS 1.4.5) — longer/slower route but includes more content
-  coverage; no published encode found yet, inputs only.
+  1:42:11, libTAS 1.4.5, published as Movie #6509 above).
 
 ## Reproduce
 

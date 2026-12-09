@@ -21,9 +21,12 @@ Overview of all machine-learning and agent-research datasets tracked in this rep
 - **Machine-Readable Stats**: [`dataset_swe1/metadata.json`](dataset_swe1/metadata.json) provides verified counts, byte sizes, SHA-256 hashes of immutable artifacts, export token totals, and `file0` checkpoint metadata.
 - **UTDR-Toolkit SFT Converter**: [`scripts/build_utdr_sft.py`](scripts/build_utdr_sft.py) exports `dataset_swe1` (+ optional subsampled `tas_data`) into `train.jsonl`/`validation.jsonl`/`test.jsonl` matching the `cmdr-chara/utdr-dataset-toolkit` `chat-example.schema.json` format with normalized cross-split deduplication.
 
-### 2. `tas_data/` (Expert Action Distribution)
+### 2. `tas_data/` (Expert Action Distribution — 5 TASVideos Runs, 1.20M Frames)
+- [`tas_data/catalog.json`](tas_data/catalog.json) & `tas_data/movies/*_actions.csv.gz` — 5 published TASVideos runs totaling **1,200,926 frames** across True Pacifist (`4043M`), True Pacifist Glitchless (`6509M`), Neutral (`4539M`), Genocide (`6965M`), and All Major Endings (`5745M`), with archive.org & YouTube encode links.
 - [`tas_data/dataset/labels.csv`](tas_data/dataset/labels.csv) — 144,129 frame-aligned rows (`frame,video_idx,L,U,R,D,z,x,c,enter,shift,ctrl`); exact column schema & key frequencies documented in [`tas_data/README.md`](tas_data/README.md).
 - [`tas_data/tpe_actions.npz`](tas_data/tpe_actions.npz) + [`tas_data/align_index.npy`](tas_data/align_index.npy) + [`tas_data/pts.npy`](tas_data/pts.npy) — NumPy-ready arrays for on-demand video decoding from `tpe_encode.mkv`.
+- [`scripts/extract_tas_frames.py`](scripts/extract_tas_frames.py) — extracts only the JPEGs referenced by an SFT JSONL split or action-change frames from any downloaded encode.
+- [`scripts/train_qwen3vl_t4.py`](scripts/train_qwen3vl_t4.py) — T4 16 GB QLoRA SFT trainer for `Qwen3-VL-4B/8B-Instruct` merging BenchTale SFT JSONL with private `utdr-dataset-toolkit` splits.
 
 ### 3. Cross-Dataset Alignment
 - Join `dataset_swe1` narrative/scripts with `tas_data` expert trajectories via canonical `(room, plot)` milestones defined in `eval/*_milestones.py` and `docs/ROUTES.md` (not raw wall-clock time, since SWE-2.1 took ~116h wall / 34.5h in-game vs 1.33h TAS).

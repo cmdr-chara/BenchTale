@@ -16,3 +16,4 @@ tas_data/dataset/frames/
 tas_data/tpe_encode.mkv
 tas_data/videos/
 tas_data/*.mp4
+out/

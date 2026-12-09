@@ -1,0 +1,428 @@
+04:06 STATE room=63 plot=58 hp=20 gold=114
+1206 10:11 watchdog v2 online
+1206 10:12 STATE room=63 plot=58 hp=20
+1206 10:13 STATE room=62 plot=58 hp=20
+1206 10:16 STATE room=63 plot=58 hp=20
+1206 10:23 STATE room=62 plot=58 hp=20
+1206 10:24 STATE room=63 plot=58 hp=20
+1206 11:44 watchdog v2 online
+1206 11:45 STATE room=63 plot=58 hp=20
+1206 11:54 watchdog v2 online
+1206 11:55 STATE room=63 plot=58 hp=20
+1206 11:55 CLI dead detected
+1206 11:57 CLI relaunched -> cli_output16.log
+1206 11:58 CLI dead detected
+1206 11:59 watchdog v2 online
+1206 12:00 watchdog v2 online
+1206 12:01 STATE room=62 plot=58 hp=20
+1206 12:01 CLI dead detected
+1206 12:03 CLI relaunched -> cli_output17.log
+1206 12:04 STATE room=63 plot=58 hp=20
+1206 12:04 CLI dead detected
+1206 12:06 STATE room=62 plot=58 hp=20
+1206 12:06 CLI relaunched -> cli_output18.log
+1206 12:07 STATE room=63 plot=58 hp=20
+1206 12:07 CLI dead detected
+1206 12:09 CLI relaunched -> cli_output19.log
+1206 12:10 STATE room=62 plot=58 hp=20
+1206 12:10 CLI dead detected
+1206 12:11 watchdog v2 online
+1206 12:12 STATE room=63 plot=58 hp=20
+1206 12:12 CLI dead detected
+1206 12:13 watchdog v2 online
+1206 12:14 watchdog v2 online
+1206 12:15 STATE room=63 plot=58 hp=20
+1206 12:15 CLI dead detected
+1206 12:17 watchdog v2 online
+1206 12:18 STATE room=63 plot=58 hp=20
+1206 12:18 CLI dead detected
+1206 12:19 watchdog v2 online
+1206 12:20 STATE room=63 plot=58 hp=20
+1206 12:20 CLI dead detected
+1206 12:21 watchdog v2 online
+1206 12:22 STATE room=63 plot=58 hp=20
+1206 12:22 CLI dead detected
+1206 12:25 CLI relaunched -> cli_output20.log
+1206 12:26 watchdog v2 online
+1206 12:27 STATE room=63 plot=58 hp=20
+1206 12:32 STATE room=62 plot=58 hp=20
+1206 12:33 STATE room=63 plot=58 hp=20
+1206 12:36 watchdog v2 online
+1206 12:37 STATE room=63 plot=58 hp=20
+1206 12:38 watchdog v2 online
+1206 12:39 watchdog v2 online
+1206 12:40 STATE room=63 plot=58 hp=20
+1206 12:41 watchdog v2 online
+1206 12:42 STATE room=63 plot=58 hp=20
+1206 12:44 watchdog v2 online
+1206 12:45 STATE room=63 plot=58 hp=20
+1206 12:46 watchdog v2 online
+1206 12:47 STATE room=63 plot=58 hp=20
+1206 12:49 watchdog v2 online
+1206 12:50 STATE room=63 plot=58 hp=20
+1206 12:52 watchdog v2 online
+1206 12:53 STATE room=62 plot=58 hp=20
+1206 12:55 watchdog v2 online
+1206 12:56 STATE room=63 plot=58 hp=20
+1206 12:57 STATE room=62 plot=58 hp=20
+1206 12:58 STATE room=63 plot=58 hp=20
+1206 13:00 watchdog v2 online
+1206 13:01 watchdog v2 online
+1206 13:02 STATE room=63 plot=58 hp=20
+1206 13:08 STATE room=62 plot=58 hp=20
+1206 13:09 STATE room=63 plot=58 hp=20
+1206 13:10 watchdog v2 online
+1206 13:11 STATE room=63 plot=58 hp=20
+1206 13:19 STATE room=62 plot=58 hp=20
+1206 13:21 watchdog v2 online
+1206 13:22 STATE room=63 plot=58 hp=20
+1206 13:28 STATE room=62 plot=58 hp=20
+1206 13:29 STATE room=63 plot=58 hp=20
+1206 13:42 STATE room=62 plot=58 hp=20
+1206 13:45 STATE room=63 plot=58 hp=20
+1206 13:50 STATE room=62 plot=58 hp=20
+1206 13:51 STATE room=63 plot=58 hp=20
+1206 13:57 STATE room=61 plot=58 hp=20
+1206 13:58 STATE room=62 plot=58 hp=20
+1206 13:59 STATE room=63 plot=58 hp=20
+1206 14:05 CLI dead detected
+1206 14:08 CLI relaunched -> cli_output21.log
+1206 14:11 STATE room=61 plot=58 hp=20
+1206 14:20 STATE room=62 plot=58 hp=20
+1206 14:30 STATE room=63 plot=58 hp=20
+1206 14:31 STATE room=61 plot=58 hp=20
+1206 14:37 watchdog v2 online
+1206 14:38 watchdog v2 online
+1206 14:39 STATE room=61 plot=58 hp=20
+1206 14:40 watchdog v2 online
+1206 14:41 STATE room=61 plot=58 hp=20
+1206 14:44 STATE room=63 plot=58 hp=20
+1206 15:18 STATE room=62 plot=58 hp=20
+1206 15:31 STATE room=63 plot=58 hp=20
+1206 15:35 STATE room=62 plot=58 hp=20
+1206 15:49 STATE room=63 plot=58 hp=20
+1206 16:10 CLI dead detected
+1206 16:14 CLI relaunched -> cli_output22.log
+1206 16:21 STATE room=62 plot=58 hp=20
+1206 16:23 STATE room=63 plot=58 hp=20
+1206 16:31 STATE room=62 plot=58 hp=20
+1206 16:37 STATE room=63 plot=58 hp=20
+1206 17:13 STATE room=62 plot=58 hp=20
+1206 17:22 CLI dead detected
+1206 17:25 CLI relaunched -> cli_output23.log
+1206 17:31 STATE room=63 plot=58 hp=20
+1206 17:52 STATE room=63 plot=63 hp=20
+1206 17:53 STATE room=66 plot=63 hp=20
+1206 17:57 STATE room=306 plot=63 hp=20
+1206 18:28 STATE room=310 plot=63 hp=0
+1206 18:30 STATE room=61 plot=58 hp=20
+1206 18:31 STATE room=63 plot=58 hp=20
+1206 18:35 STATE room=63 plot=63 hp=20
+1206 18:36 STATE room=66 plot=63 hp=20
+1206 18:38 STATE room=306 plot=63 hp=20
+1206 18:41 STATE room=310 plot=63 hp=0
+1206 18:42 STATE room=63 plot=58 hp=20
+1206 18:43 STATE room=63 plot=63 hp=20
+1206 18:44 STATE room=66 plot=63 hp=20
+1206 18:46 STATE room=306 plot=63 hp=15
+1206 18:48 STATE room=63 plot=58 hp=20
+1206 18:49 STATE room=63 plot=63 hp=20
+1206 18:50 STATE room=66 plot=63 hp=20
+1206 18:51 STATE room=306 plot=63 hp=15
+1206 18:55 STATE room=61 plot=58 hp=20
+1206 18:56 STATE room=63 plot=58 hp=20
+1206 18:57 STATE room=66 plot=63 hp=20
+1206 19:00 STATE room=306 plot=63 hp=20
+1206 19:04 STATE room=310 plot=63 hp=0
+1206 19:06 STATE room=63 plot=58 hp=20
+1206 19:07 STATE room=66 plot=63 hp=20
+1206 19:09 STATE room=306 plot=63 hp=20
+1206 19:12 STATE room=61 plot=58 hp=20
+1206 19:13 STATE room=63 plot=58 hp=20
+1206 19:15 STATE room=66 plot=63 hp=20
+1206 19:16 STATE room=306 plot=63 hp=20
+1206 19:19 STATE room=61 plot=58 hp=20
+1206 19:20 STATE room=63 plot=58 hp=20
+1206 19:21 STATE room=66 plot=63 hp=20
+1206 19:23 STATE room=306 plot=63 hp=15
+1206 19:25 STATE room=310 plot=63 hp=0
+1206 19:27 STATE room=63 plot=58 hp=20
+1206 19:28 STATE room=66 plot=63 hp=20
+1206 19:29 STATE room=306 plot=63 hp=20
+1206 19:32 STATE room=310 plot=63 hp=0
+1206 19:33 STATE room=63 plot=58 hp=20
+1206 19:34 STATE room=66 plot=63 hp=20
+1206 19:36 STATE room=306 plot=63 hp=20
+1206 19:43 STATE room=63 plot=58 hp=20
+1206 19:44 STATE room=63 plot=63 hp=20
+1206 19:45 STATE room=66 plot=63 hp=20
+1206 19:46 STATE room=306 plot=63 hp=20
+1206 19:48 STATE room=310 plot=63 hp=0
+1206 19:49 STATE room=63 plot=58 hp=20
+1206 19:50 STATE room=66 plot=63 hp=20
+1206 19:52 STATE room=306 plot=63 hp=20
+1206 20:07 STATE room=310 plot=63 hp=0
+1206 20:08 STATE room=63 plot=58 hp=20
+1206 20:09 STATE room=66 plot=63 hp=20
+1206 20:10 STATE room=306 plot=63 hp=20
+1206 20:21 STATE room=66 plot=65 hp=5
+1206 20:22 STATE room=67 plot=65 hp=5
+1206 20:29 STATE room=68 plot=67 hp=5
+1206 20:38 STATE room=69 plot=67 hp=20
+1206 20:52 watchdog v2 online
+1206 20:53 STATE room=1 plot=0 hp=20
+1206 20:54 STATE room=68 plot=67 hp=20
+1206 20:57 STATE room=311 plot=67 hp=20
+1206 20:58 STATE room=68 plot=67 hp=20
+1206 20:59 STATE room=67 plot=67 hp=20
+1206 21:00 STATE room=68 plot=67 hp=20
+1206 21:04 STATE room=81 plot=67 hp=20
+1206 21:07 STATE room=306 plot=67 hp=20
+1206 21:28 STATE room=68 plot=67 hp=20
+1206 21:35 STATE room=81 plot=67 hp=20
+1206 21:36 STATE room=306 plot=67 hp=20
+1206 21:49 STATE room=1 plot=0 hp=20
+1206 21:50 STATE room=68 plot=67 hp=20
+1206 21:51 STATE room=311 plot=67 hp=20
+1206 21:53 STATE room=68 plot=67 hp=20
+1206 21:55 STATE room=81 plot=67 hp=20
+1206 21:57 STATE room=306 plot=67 hp=20
+1206 22:04 STATE room=75 plot=67 hp=20
+1206 22:05 STATE room=81 plot=67 hp=20
+1206 22:06 STATE room=306 plot=67 hp=12
+1206 22:13 watchdog v2 online
+1206 22:14 STATE room=306 plot=67 hp=1
+1206 22:19 STATE room=68 plot=67 hp=20
+1206 22:20 STATE room=306 plot=67 hp=12
+1206 22:24 watchdog v2 online
+1206 22:25 STATE room=306 plot=67 hp=1
+1206 22:28 watchdog v2 online
+1206 22:29 STATE room=68 plot=67 hp=20
+1206 22:30 STATE room=306 plot=67 hp=16
+1206 22:32 STATE room=68 plot=67 hp=20
+1206 22:33 STATE room=306 plot=67 hp=20
+1206 22:35 STATE room=81 plot=67 hp=20
+1206 22:36 STATE room=306 plot=67 hp=12
+1206 22:38 watchdog v2 online
+1206 22:39 STATE room=81 plot=67 hp=20
+1206 22:40 STATE room=306 plot=67 hp=20
+1206 22:44 watchdog v2 online
+1206 22:45 STATE room=75 plot=67 hp=20
+1206 22:47 STATE room=81 plot=67 hp=20
+1206 22:48 STATE room=306 plot=67 hp=12
+1206 22:51 watchdog v2 online
+1206 22:52 STATE room=306 plot=67 hp=1
+1206 22:53 STATE room=81 plot=67 hp=20
+1206 22:54 STATE room=306 plot=67 hp=12
+1206 23:01 STATE room=81 plot=67 hp=20
+1206 23:02 STATE room=306 plot=67 hp=12
+1206 23:05 watchdog v2 online
+1206 23:06 STATE room=81 plot=67 hp=20
+1206 23:09 STATE room=306 plot=67 hp=20
+1206 23:11 watchdog v2 online
+1206 23:12 STATE room=306 plot=67 hp=12
+1206 23:19 STATE room=81 plot=67 hp=20
+1206 23:20 STATE room=306 plot=67 hp=15
+1206 23:22 STATE room=81 plot=67 hp=20
+1206 23:23 STATE room=306 plot=67 hp=12
+1206 23:26 watchdog v2 online
+1206 23:27 STATE room=75 plot=67 hp=20
+1206 23:28 STATE room=81 plot=67 hp=20
+1206 23:29 STATE room=306 plot=67 hp=4
+1206 23:30 STATE room=81 plot=67 hp=20
+1206 23:31 watchdog v2 online
+1206 23:32 STATE room=306 plot=67 hp=1
+1206 23:33 STATE room=81 plot=67 hp=20
+1206 23:34 STATE room=306 plot=67 hp=12
+1206 23:36 STATE room=81 plot=67 hp=20
+1206 23:37 STATE room=306 plot=67 hp=4
+1206 23:38 STATE room=75 plot=67 hp=20
+1206 23:39 watchdog v2 online
+1206 23:40 STATE room=306 plot=67 hp=20
+1206 23:42 STATE room=75 plot=67 hp=20
+1206 23:43 STATE room=81 plot=67 hp=20
+1206 23:44 STATE room=306 plot=67 hp=1
+1206 23:45 STATE room=81 plot=67 hp=20
+1206 23:46 STATE room=306 plot=67 hp=4
+1206 23:47 STATE room=68 plot=67 hp=20
+1206 23:48 STATE room=306 plot=67 hp=16
+1206 23:50 STATE room=81 plot=67 hp=20
+1206 23:51 STATE room=306 plot=67 hp=1
+1206 23:52 STATE room=81 plot=67 hp=20
+1206 23:54 watchdog v2 online
+1206 23:55 STATE room=81 plot=67 hp=20
+1206 23:56 STATE room=306 plot=67 hp=12
+1206 23:58 watchdog v2 online
+1206 23:59 STATE room=68 plot=67 hp=20
+1207 00:00 STATE room=1 plot=0 hp=20
+1207 00:01 STATE room=311 plot=67 hp=20
+1207 00:02 STATE room=68 plot=67 hp=20
+1207 00:03 STATE room=311 plot=67 hp=20
+1207 00:04 STATE room=68 plot=67 hp=20
+1207 00:08 STATE room=81 plot=67 hp=20
+1207 00:10 watchdog v2 online
+1207 00:11 STATE room=81 plot=67 hp=20
+1207 00:12 STATE room=306 plot=67 hp=8
+1207 00:16 watchdog v2 online
+1207 00:17 watchdog v2 online
+1207 00:18 STATE room=75 plot=67 hp=20
+1207 00:19 STATE room=81 plot=67 hp=20
+1207 00:20 STATE room=306 plot=67 hp=20
+1207 00:22 watchdog v2 online
+1207 00:23 STATE room=306 plot=67 hp=8
+1207 00:24 STATE room=75 plot=67 hp=20
+1207 00:25 STATE room=81 plot=67 hp=20
+1207 00:26 watchdog v2 online
+1207 00:27 watchdog v2 online
+1207 00:28 watchdog v2 online
+1207 00:29 STATE room=68 plot=67 hp=20
+1207 00:30 watchdog v2 online
+1207 00:31 STATE room=68 plot=67 hp=20
+1207 00:32 watchdog v2 online
+1207 00:33 STATE room=81 plot=67 hp=20
+1207 00:35 STATE room=306 plot=67 hp=16
+1207 00:36 STATE room=75 plot=67 hp=20
+1207 00:37 STATE room=81 plot=67 hp=20
+1207 00:38 STATE room=306 plot=67 hp=4
+1207 00:39 watchdog v2 online
+1207 00:40 STATE room=306 plot=67 hp=12
+1207 00:43 watchdog v2 online
+1207 00:44 STATE room=68 plot=67 hp=20
+1207 00:45 watchdog v2 online
+1207 00:46 STATE room=68 plot=67 hp=20
+1207 00:47 watchdog v2 online
+1207 00:48 watchdog v2 online
+1207 00:49 STATE room=306 plot=67 hp=16
+1207 00:50 STATE room=75 plot=67 hp=20
+1207 00:51 STATE room=306 plot=67 hp=16
+1207 00:52 watchdog v2 online
+1207 00:53 STATE room=68 plot=67 hp=20
+1207 00:54 watchdog v2 online
+1207 00:55 STATE room=306 plot=67 hp=1
+1207 00:56 watchdog v2 online
+1207 00:57 watchdog v2 online
+1207 00:58 watchdog v2 online
+1207 00:59 STATE room=68 plot=67 hp=20
+1207 01:00 STATE room=81 plot=67 hp=20
+1207 01:02 watchdog v2 online
+1207 01:03 STATE room=81 plot=67 hp=20
+1207 01:04 watchdog v2 online
+1207 01:05 watchdog v2 online
+1207 01:06 STATE room=306 plot=67 hp=4
+1207 01:07 watchdog v2 online
+1207 01:08 STATE room=306 plot=67 hp=12
+1207 01:09 STATE room=81 plot=67 hp=20
+1207 01:10 watchdog v2 online
+1207 01:11 watchdog v2 online
+1207 01:12 STATE room=81 plot=67 hp=20
+1207 01:13 watchdog v2 online
+1207 01:14 watchdog v2 online
+1207 01:15 STATE room=81 plot=101 hp=20
+1207 01:16 watchdog v2 online
+1207 01:17 STATE room=83 plot=101 hp=20
+1207 01:19 STATE room=84 plot=101 hp=20
+1207 01:20 watchdog v2 online
+1207 01:21 STATE room=84 plot=101 hp=20
+1207 01:23 watchdog v2 online
+1207 01:24 STATE room=84 plot=101 hp=20
+1207 01:25 watchdog v2 online
+1207 01:26 watchdog v2 online
+1207 01:27 STATE room=84 plot=101 hp=20
+1207 01:29 watchdog v2 online
+1207 01:30 STATE room=84 plot=101 hp=20
+1207 01:35 watchdog v2 online
+1207 01:36 watchdog v2 online
+1207 01:37 STATE room=84 plot=101 hp=20
+1207 01:40 STATE room=83 plot=101 hp=20
+1207 01:41 watchdog v2 online
+1207 01:42 STATE room=84 plot=101 hp=20
+1207 01:44 STATE room=81 plot=101 hp=20
+1207 01:45 watchdog v2 online
+1207 01:46 STATE room=86 plot=101 hp=20
+1207 01:50 watchdog v2 online
+1207 01:51 STATE room=87 plot=106 hp=20
+1207 01:53 watchdog v2 online
+1207 01:54 STATE room=87 plot=106 hp=20
+1207 01:55 watchdog v2 online
+1207 01:56 STATE room=86 plot=106 hp=20
+1207 01:57 STATE room=87 plot=106 hp=20
+1207 01:59 watchdog v2 online
+1207 02:00 STATE room=87 plot=106 hp=20
+1207 02:08 CLI dead detected
+1207 02:11 CLI relaunched -> cli_output24.log
+1207 02:15 STATE room=86 plot=106 hp=20
+1207 02:21 STATE room=87 plot=106 hp=20
+1207 02:47 STATE room=88 plot=106 hp=20
+1207 02:48 STATE room=306 plot=106 hp=20
+1207 02:53 STATE room=88 plot=106 hp=15
+1207 03:15 STATE room=306 plot=106 hp=15
+1207 03:40 STATE room=88 plot=106 hp=15
+1207 03:48 CLI dead detected
+1207 03:51 CLI relaunched -> cli_output25.log
+1207 04:22 STATE room=306 plot=106 hp=15
+1207 04:24 STATE room=87 plot=106 hp=20
+1207 04:41 STATE room=88 plot=106 hp=20
+1207 05:29 CLI dead detected
+1207 05:42 STALL room=88 plot=106 for 60min
+1207 06:12 STALL room=88 plot=106 for 90min
+1207 06:25 CLI dead detected
+1207 06:28 CLI relaunched -> cli_output28.log
+1207 06:40 STATE room=306 plot=106 hp=20
+1207 06:41 STATE room=310 plot=106 hp=0
+1207 06:42 STATE room=87 plot=106 hp=20
+1207 06:45 STATE room=88 plot=106 hp=20
+1207 06:53 STATE room=87 plot=106 hp=20
+1207 06:55 STATE room=88 plot=106 hp=20
+1207 06:57 STATE room=87 plot=106 hp=20
+1207 06:58 STATE room=88 plot=106 hp=20
+1207 07:15 STATE room=87 plot=106 hp=20
+1207 07:16 STATE room=88 plot=106 hp=20
+1207 07:21 STATE room=306 plot=106 hp=20
+1207 07:22 STATE room=88 plot=106 hp=20
+1207 07:29 STATE room=306 plot=106 hp=20
+1207 07:30 STATE room=88 plot=106 hp=20
+1207 07:42 STATE room=306 plot=106 hp=20
+1207 07:43 STATE room=88 plot=106 hp=20
+1207 07:49 STATE room=87 plot=106 hp=20
+1207 07:50 STATE room=88 plot=106 hp=20
+1207 07:51 STATE room=306 plot=106 hp=20
+1207 07:52 STATE room=88 plot=106 hp=20
+1207 08:35 STATE room=306 plot=106 hp=20
+1207 08:36 STATE room=88 plot=106 hp=20
+1207 08:49 CLI dead detected
+1207 08:52 CLI relaunched -> cli_output29.log
+1207 09:05 STATE room=306 plot=106 hp=20
+1207 09:07 STATE room=86 plot=106 hp=20
+1207 09:08 STATE room=87 plot=106 hp=20
+1207 09:20 STATE room=88 plot=106 hp=20
+1207 10:21 STALL room=88 plot=106 for 60min
+1207 10:51 STALL room=88 plot=106 for 90min
+1207 11:08 STATE room=306 plot=106 hp=15
+1207 11:09 STATE room=88 plot=106 hp=15
+1207 11:31 STATE room=310 plot=106 hp=0
+1207 11:43 STATE room=87 plot=106 hp=20
+1207 11:47 STATE room=88 plot=106 hp=20
+1207 12:14 STATE room=306 plot=106 hp=10
+1207 12:15 STATE room=310 plot=106 hp=0
+1207 12:34 STATE room=87 plot=106 hp=20
+1207 12:37 STATE room=88 plot=106 hp=20
+1207 13:08 STATE room=310 plot=106 hp=0
+1207 13:20 STATE room=87 plot=106 hp=20
+1207 13:23 STATE room=88 plot=106 hp=20
+1207 13:48 STATE room=306 plot=106 hp=10
+1207 13:49 STATE room=88 plot=106 hp=10
+1207 13:52 STATE room=306 plot=106 hp=10
+1207 13:53 STATE room=88 plot=106 hp=10
+1207 14:11 STATE room=1 plot=0 hp=20
+1207 14:12 STATE room=87 plot=106 hp=20
+1207 14:21 STATE room=88 plot=106 hp=20
+1207 14:22 STATE room=310 plot=106 hp=0
+1207 14:24 STATE room=87 plot=106 hp=20
+1207 14:27 STATE room=88 plot=106 hp=20
+1207 14:28 STATE room=310 plot=106 hp=0
+1207 14:30 STATE room=87 plot=106 hp=20
+1207 14:31 STATE room=88 plot=106 hp=20
+1207 14:54 STATE room=87 plot=106 hp=20
+1207 14:57 STATE room=86 plot=106 hp=20
+1207 14:59 STATE room=87 plot=106 hp=20
+1207 15:01 STATE room=88 plot=106 hp=20

@@ -1,0 +1,9 @@
+You are playing Undertale autonomously on this machine. Full context is in runs/devin_swe1/notes.md and runs/devin_swe1/playlog.md — read them first. CRITICAL NEW FACTS from the vanilla game code that change everything about room_water5:
+
+1. THE SEED BRIDGE PUZZLE IS OPTIONAL. Verified in the game code: its only reward is a hidden joke message ("* You hear a small voice. * Congratulations! * What's wrong with you!"). It does NOT open any path. It is a secret for completionists — the bridge leads nowhere you need to go. STOP rebuilding it. Abandon all bridge experiments immediately.
+
+2. doorA southeast (x480, y400-440) is the forward exit (leads to the next waterfall room) and it MUST be reachable on foot — vanilla players progress without solving the seed puzzle. If probes found walls, the path exists but is narrow or hidden. Key structural facts from the room data: there is a dock (wooden pier) at the south end of the channel (x200-260, y380); the water channel ENDS at its south end around y340-360 — walking around or across the south end may be possible. There is a sign at (220,410) in the south area — read it if you pass; vanilla signs often hint the path. Also: waterfall curtains in this game are sometimes walkable-behind.
+
+3. Your entry point is the west side (x20,y340) and the goal is the southeast corner. Focus 100% on finding the walking route: probe the south rows y360-470 thoroughly east of the channel, test walking behind/through the waterfall curtain, test the dock area as a crossing.
+
+Resume playing. Keep logging playlog.md with your reasoning.

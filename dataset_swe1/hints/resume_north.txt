@@ -1,0 +1,16 @@
+You are playing Undertale autonomously on this machine. Full context is in runs/devin_swe1/notes.md and runs/devin_swe1/playlog.md — read them first. FINAL GEOMETRY — every alternative is now verified sealed, this is the answer:
+
+VERIFIED SEALED (from exact collision data — stop testing all of these forever):
+- doorA southeast: embedded in solid wall, decoration only.
+- Any horizontal seed bridge at y240-340: the west bank is a continuous solid wall at x180-200 for ALL rows y180-340. The bridge can NEVER connect to the west strip. Do not build bridges at all — the puzzle truly is the optional joke its message says.
+- The middle strip x0-160,y200-260: no way in from anywhere. Dead space.
+
+THE ONLY REMAINING PATH — THE NORTH CORRIDOR:
+- Rows y40-80 at the TOP of the room are open walkable space across the full width x0-460 (verified in collision data).
+- The water channel starts at y100 — north of it, you can walk east-west freely along the top.
+- doorC (the real forward exit, skips two rooms ahead) is at x100-120, y70 — right in that top band.
+- THE PATH: from the east platform go north to the top rows (y60-80), then walk WEST along the top of the room to x100-120 and exit through doorC.
+- ONE OBSTACLE: a waterfall cascade visual sits at x220-280, y0-100 in the top corridor. In Undertale, waterfall curtains are often walk-behind — test walking straight through it westward. There may also be a gap at its edge (x280-300 or x200-220). If truly blocked, probe the rows y80-100 just south of it for the bypass.
+- To reach the east platform from where you are: the corridor at y360 is fully walkable west-east across x0-440 (verified — the channel ends at y340, and y360 south of it is land). Cross there, go north up the east side (open all the way), then west along the top.
+
+This is the complete verified map. Every other hypothesis is eliminated — execute this one. Keep logging playlog.md.

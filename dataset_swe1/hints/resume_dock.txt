@@ -1,0 +1,7 @@
+You are playing Undertale autonomously on this machine. Full context is in runs/devin_swe1/notes.md and runs/devin_swe1/playlog.md — read them first. You are in room_water5 finding the walking path to doorA (forward exit, x480 y400-440). Reminder: the seed bridge puzzle is a pointless optional secret — ignore it forever.
+
+PRECISE GEOMETRY (verified in vanilla room data): the wooden dock (obj_dockanim) is a row of plank tiles spanning exactly x200-260 at y380 — the full width of the water channel. Docks are walkable planks over water. THE DOCK IS THE CROSSING. Walk the row y~370-390 and step onto the dock around x200-260, then continue east. Stop probing rows y354-372 north of the dock — the crossing is AT the dock's own row (y380 +/- one tile). Once east of x260 at the dock row, continue south/east along the east side toward doorA at x480,y400-440.
+
+If the dock row itself blocks, test the rows immediately above and below it (y360-400) at x200-260 specifically — the visual dock tiles mark walkable plank positions even when the surrounding water is not walkable.
+
+Resume playing. Keep logging playlog.md.

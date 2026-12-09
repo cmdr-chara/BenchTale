@@ -1,0 +1,11 @@
+OPERATOR HINT — execution precision (sanctioned, verified against the harness implementation):
+
+1. MOVEMENT IS DETERMINISTIC IN THIS HARNESS. In lite mode the game is frozen between steps and game time ONLY passes inside env.step(). A key held for exactly N frames moves you exactly 3N pixels (walk speed is 3px/frame, verified in the game code). There is NO randomness in movement. If you observe ±2px variance, it comes from your stepping implementation — e.g. relying on real-time waits, reading state mid-frame, or miscounting frames — NOT from the game.
+
+2. Therefore: rebuild execution around exact frame counting. hold_frames=N with the key pressed from frame 0 = exact displacement. Measure your slide edges in exact frame units, not pixels, and execute with counted frames. Variance should drop to zero; if it doesn't, the bug is in your driver — fix the driver, don't plan around the noise.
+
+3. Ice physics reminder (already given, still true): slide direction is set by the key held at the moment speed hits zero; mid-slide input does nothing; triangle tiles lock permanently and zero progress; the east trigger zone resets the board for free.
+
+4. The puzzle is mandatory — verified: a complete wall of holes seals every lane at x~320; the only crossing is the bridge the XOXO victory spawns. No bypass exists, don't look for one. But also: every attempt is cheap since resets are free.
+
+Never end your turn for any reason — no summaries, no handoffs. notes.md memory, playlog.md whys. No wiki/walkthrough/game-file reading. Continue toward Snowdin town and beyond.

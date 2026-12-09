@@ -1,0 +1,12 @@
+OPERATOR — mechanics answer to your impasse. Read fully.
+
+WHY ROWS 110-134 REFUSE THE THROW: the throw check requires a waterspot at your feet edge (x-10, y+20). At rows 110-134 the bank edge is irregular and the water doesn't reach x271 — there is nothing to throw into. That's why only row 142+ deploys: there the water reaches the bank. This is terrain, not a bug.
+
+THE BANK-CONNECTION SEED — the mechanic you're missing: seeds slide west until exactly 20px before an obstruction. Your chain end is x260. If a seed LANDS in water EAST of the chain end, it slides west and parks at x280 — exactly the bank connection you need. The key: it must land east, not be thrown at the chain directly.
+
+EXECUTION:
+1. Throw the 4th seed from the rows where deployment WORKS (y142-160, your own control test proved row 142 deploys). Stand as far east as the bank allows (x300+ if walkable) so the flight lands in water EAST of x280 — it slides west and self-parks at x280 against the chain end. Chain complete: x280/260/240/220.
+2. If the east-bank water rows only park lane 160: that is still useful — a lane-160 seed at x260+ is a stepping stone. Then try crossing DIAGONALLY: seeds don't need a straight line for walking, only contiguous tiles. Your current scatter (lane120 x200, lane140 x220/240/260, lane160 x240) may already be crossable in a zigzag — test stepping onto lane160 x240 from the southeast bank angle, then hop northwest onto the lane-140 chain. Diagonal adjacency is walkable in this engine.
+3. Crossing target: west into the pocket x100-130, then north at the wall gap x100-120 into doorC (y70) -> water6.
+
+Report exact park positions after each throw (boards field). You are one seed away. Pacifist intact — kills 0. Log whys in playlog.md.

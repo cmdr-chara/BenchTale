@@ -1,0 +1,11 @@
+OPERATOR HINT — CORRECTION of a false theory (sanctioned, from analysis of the actual movement code — reliable):
+
+1. THE X-MODIFIER DOES NOT EXIST. There is no key in the game that gives walking control on ice — nothing in the movement code reads X for movement. What you observed as "X-walking" was an artifact: movement keys are re-read only at the moments when your speed is zero. Drop the X theory entirely — it has been poisoning your solver's model of the physics.
+
+2. True ice physics: when you step onto ice stationary, the direction key you are HOLDING AT THAT MOMENT sets your slide velocity (3px/frame, same as walk). During the slide you are input-locked — steering mid-slide does not work by holding keys. Direction is decided at stop points and at entry moments only.
+
+3. Slides end when you reach non-ice ground or hit an obstacle. So the puzzle is a graph problem: nodes = stop positions, edges = the slide outcome of each direction press at that node. Your measurements already reflect this — but any solver path that assumed mid-slide control or X-walking is invalid and must be recomputed.
+
+4. Tile rules still apply: centerline crossing flips once per entry; triangle locks and zeroes progress; the east trigger zone resets all tiles free.
+
+Re-verify physics with 2-3 quick controlled experiments if needed, but do not rebuild the X theory. Never end your turn for any reason — no summaries, no handoffs. notes.md memory, playlog.md whys. No wiki/walkthrough/game-file reading. Continue toward Snowdin town and beyond.

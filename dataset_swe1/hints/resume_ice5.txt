@@ -1,0 +1,21 @@
+OPERATOR HINT — the complete puzzle structure (sanctioned, extracted from room data — reliable):
+
+THE DESIGN: the entire field is ice EXCEPT the tiles themselves. Tiles are the ONLY stopping pads inside the field. When sliding, you stop when you leave ice — i.e. exactly when you reach a tile pad (or the field edge). Every stop on a tile flips it once. You cannot pass over a tile without stopping — non-ice always halts the slide. Therefore navigation is pad-to-pad only, and every move flips exactly the pad you land on. Stops are deterministic — no variance if you commit to full slides.
+
+EXACT MAP (20px cells; object coords are cell top-left corners; T=tile pad, I=ice, H=hole/death, .=snow edge):
+
+       x40  x60  x80 x100 x120 x140 x160 x180 x200 x220 x240 x260
+y40    .    I    T    I    I    I    I    I    I    I    T    I
+y60    .    I    T    I    T    I    I    I    T    I    I    I
+y80    .    I    I    I    I    I    I    I    I    I    I    I
+y100   .    I    I    I    I    I    T    I    I    I    I    I
+y120   .    I    I    I    T    I    T    I    I    I    I    I
+y140   .    I    I    I    T    I    I    I    T    I    I    I
+y160   .    I    I    I    I    I    I    I    I    I    I    I
+y180   .    I    T    I    I    I    I    I    I    I    T    I
+
+North of y40 and south of y180: solid hole walls (death). x40 column: western snow entry edge. Ice continues east past x260 only on lane y100 (the exit lane toward the trigger zone and the bridge hole).
+
+STRATEGY: model it as a graph — nodes = the 12 tile pads + west edge + east exit, edges = slides (in each row/column, a slide stops at the first pad or edge in that direction). You need every tile flipped an odd number of times (exactly once ideally — remember a second flip makes red->triangle which LOCKS and zeroes everything), ending with access to lane y100 eastward to the trigger zone. This is a small search problem — solve it exactly, then execute slide by slide. Use flags_csv tile-state reading for closed-loop verification after each move; abort to the reset zone the moment any tile over-flips.
+
+Never end your turn for any reason — no summaries, no handoffs. notes.md memory, playlog.md whys. No wiki/walkthrough/game-file reading. Continue toward Snowdin town and beyond.

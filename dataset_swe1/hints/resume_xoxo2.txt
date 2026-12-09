@@ -1,0 +1,9 @@
+OPERATOR HINT UPDATE (precision refinement of the previous hint — treat as reliable):
+
+The interactable switch object sits at EXACT coordinates x=200, y=60 in the room's coordinate system (the same system as your bench_state px/py). That is the WEST-side tree — NOT the big central tree. Stop scanning the central tree.
+
+Procedure: walk to within a few pixels of (200,60) — approach the trunk from the south or west side (the foliage blocks from the east). Face toward the trunk and press z. If nothing happens, micro-adjust 2-4 px at a time in a small spiral around x196-204, y56-72 and retry z at each stop — interaction range is small.
+
+When the yes/no choicer appears: it IS the solution. Choose the FIRST (left) option = YES, listen for the switch sound. Then cross the tile field west-to-east through its middle to hit the invisible completion trigger, which lowers the east spike wall.
+
+hp is 3 — flee any encounter. Update notes.md. ABSOLUTE RULE: never end your turn for any reason. No wiki/walkthrough/game-file reading. playlog.md whys, notes.md memory. Continue toward Snowdin town and beyond.

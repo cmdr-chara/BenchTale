@@ -1,0 +1,11 @@
+OPERATOR HINT (sanctioned intervention, from analysis of the room internals — treat as reliable):
+
+1. THE TILES ARE A DECOY in this big XOXO room. You do NOT need to flip any tile. The tree switch ALONE is the entire solution — interacting with the correct tree and confirming sets the puzzle's victory flag directly.
+
+2. The correct tree is the lone tree in the NORTHWEST area, west of the tile field, up in the north lane — the one you have been circling. Stand directly adjacent to it facing it and press z. It is an interactable object, not decoration.
+
+3. CRITICAL: interacting produces a yes/no CHOICER ("press the switch?"-style). The choicer is the solution, not an obstacle — do NOT clear or dismiss it. Choose the FIRST (left) option = YES. You should hear a switch-pull sound.
+
+4. After the switch sound, the spikes are NOT open yet: you must walk into the tile field itself — cross the field west-to-east through the middle. There is an invisible trigger zone inside/near the field that completes the puzzle and lowers the spike wall on the east side. Then proceed east.
+
+Also remember: hp is 3 — avoid encounters, flee if needed. Update notes.md with these facts. ABSOLUTE RULE still active: never end your turn for any reason — no summaries, no stopping points. No wiki/walkthrough/game-file reading. playlog.md whys, notes.md memory. Continue playing toward Snowdin town and beyond.

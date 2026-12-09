@@ -1,0 +1,19 @@
+OPERATOR — DEFINITIVE GEOMETRY from full object-map analysis. This is the answer. Execute it.
+
+THE SEED BRIDGE **IS** THE MAIN PATH — but you were building it at the WRONG ROWS. Forget the south corridor and doorA entirely: the southeast is a lake, doorA only leads to optional side-content. doorC at (100-120, y70) is the main exit — it skips ahead to water6.
+
+THE GEOMETRY (verified in vanilla room data):
+- The west wall x180-200 exists ONLY at rows y180-340. North of y180 there is NO wall.
+- The doorC pocket (x60-130, y90-170) is enclosed west+south but OPEN ON ITS EAST SIDE at rows y100-170 — it faces the water channel directly.
+- The waterstop gaps you found (rows y100-160) exist precisely so seeds slide deep west INTO the pocket approach. That is the design.
+- Your lanes y240/260/280 were doomed because they land south of the y180 wall. Correct throw rows: **y100 to y160**, standing on the east bank.
+
+EXECUTION PLAN:
+1. From the east bank walk NORTH along the east side (x300-450) up to rows y100-160 — the bank is walkable up to the bell blossom area (bell at 420,60). Verify visually.
+2. Carry seeds north. Throw WEST aiming so seeds land in channel rows y120-160 (waterspots exist x200-220 rows y100-180). They should slide deep west past x180 — no wall there.
+3. Build a contiguous line westward until you can walk across onto the west bank at rows y100-160.
+4. Once across: you are in/next to the pocket. Walk to x100-120, press north at rows y80-90 into the wall gap — doorC trigger is at y70. Room transition = water6. VERIFY and report.
+
+If east bank north of y200 turns out unwalkable, report exact cap coordinates — do not silently grind.
+
+You are playing well. Pacifist intact, kills 0 — keep it. Log your whys in playlog.md.

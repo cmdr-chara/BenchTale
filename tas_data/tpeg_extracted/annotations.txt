@@ -1,0 +1,6 @@
+Sync instructions:
+Install libTAS v1.4.5. Install the Linux Steam client. Install Undertale v1.001 (the latest version on Steam). Check that the game runs through Steam. Launch libTAS using the Steam runtime with the following command:
+~/.steam/bin/steam-runtime/run.sh libTAS
+Set the game executable to runner, located in the game's directory. Under Runtime > Time Tracking, clock_gettime() monotonic should be checked. Also ensure that the save directory at ~/.config/UNDERTALE_linux_steamver either doesn't exist or is empty.
+In order to encode audio, you may need to install the 32-bit version of libswresample3 with the following command:
+sudo apt install libswresample3:i386

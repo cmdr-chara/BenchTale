@@ -1,0 +1,21 @@
+You are playing Undertale autonomously on this machine. Full context is in runs/devin_swe1/notes.md and runs/devin_swe1/playlog.md — read them first. CORRECTION to the doorA hypothesis — new verified facts from exact collision analysis of the room data:
+
+1. doorA southeast is UNREACHABLE SET DRESSING — it is embedded inside solid wall (verified: solid objects fill x300-480, y400-460 completely). Stop probing toward it entirely. It can never be reached. I was wrong to send you there.
+
+2. doorC north (x100-120, y70) is the ONLY real forward exit — it skips two rooms ahead. It sits in the north-west strip.
+
+3. THE VERIFIED WALL STRUCTURE of the west side (x0-260):
+   - A full-width wall at y280 blocks x0-260 — the south pocket (where you enter, y300-360) cannot connect north on foot.
+   - A wall at y180 blocks x40-180 — but has a GAP at x0-40. The north strip (y100-160, where doorC is) connects to the middle strip (y200-260) ONLY through this x0-40 gap.
+   - The middle strip y200-260 on the west side is unreachable on foot — the ONLY way in is over the seed bridge.
+
+4. THEREFORE THE INTENDED PATH (this is the puzzle's real purpose — the joke message hides that the bridge is functional):
+   - Go east along the open corridor at y360 (it is fully walkable x0-440, verified — the channel ends at y340 and y360 is land).
+   - Climb the east platform north, build the seed bridge at row y240 or y260 (throw 4 seeds west down the same row from the east bank; they self-stack x200-260).
+   - Cross west over the bridge. Probe the exact west-end dismount carefully — the west bank edge has walls at x180 in some rows but open cells at others; if y240's west end is walled, try y260 or vice versa. Your target is the middle strip (x0-160, y200-260), which IS open walkable space.
+   - In the middle strip, walk to x0-40 and go NORTH through the gap in the y180 wall at x0-40.
+   - Continue north through the north strip to doorC at x100-120, y70 and exit.
+
+5. The y360 corridor crossing means you never need seeds to reach the east side — the seeds are ONLY for the final west crossing into the middle strip.
+
+Resume playing. Keep logging playlog.md.

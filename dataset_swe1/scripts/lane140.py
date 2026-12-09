@@ -1,0 +1,65 @@
+import sys,time
+sys.path.insert(0,'env'); sys.path.insert(0,'runs/devin_swe1')
+sys.stdout.reconfigure(encoding='utf-8',errors='replace')
+import drv
+from undertale_bench.ipc import _os_key
+drv.attach()
+def fleeif():
+    if drv.ib():drv.flee()
+def nav(tx,ty,maxit=110,tol=2):
+    for i in range(maxit):
+        fleeif()
+        p=drv.pos()
+        if p[0] is None:time.sleep(0.2);continue
+        dx=tx-p[0];dy=ty-p[1]
+        if abs(dx)<=tol and abs(dy)<=tol:return True
+        if abs(dx)>tol and abs(dy)>tol:
+            drv.osk('right' if dx>0 else 'left',0.07);drv.osk('down' if dy>0 else 'up',0.07)
+        elif abs(dx)>tol:drv.osk('right' if dx>0 else 'left',0.09)
+        else:drv.osk('down' if dy>0 else 'up',0.09)
+    return False
+def boards():
+    b=drv.st().get('boards') or ''
+    out=[]
+    for t in b.split(';'):
+        if '|' in t:
+            x,y=t.split('|');out.append((int(x),int(y)))
+    return out
+def carrying():
+    p=drv.pos()
+    if p[0] is None:return False
+    for bx,by in boards():
+        if abs(bx-p[0])<=10 and abs(by-p[1])<=14:return True
+    return False
+PATCH={(340,200),(380,200),(340,240),(380,240)}
+def patchseeds():
+    return sorted(b for b in boards() if b in PATCH)
+for seed in [(340,200),(380,200),(340,240),(380,240)]:
+    if seed not in patchseeds():continue
+    # pick
+    ok=False
+    for attempt in range(6):
+        nav(seed[0],seed[1]+13,maxit=100)
+        drv.osk('up',0.08);time.sleep(0.12)
+        drv.tap('z',0.4);time.sleep(0.6)
+        if carrying():ok=True;break
+    print('pick',seed,'ok',ok,flush=True)
+    if not ok:continue
+    # carry to row 132, west press to cap x281
+    nav(350,132,maxit=110)
+    cap=None
+    for row in (132,140,136,128,144):
+        if carrying() is False:break
+        nav(355,row,maxit=70)
+        _os_key('left',True);time.sleep(2.2);_os_key('left',False);time.sleep(0.2)
+        p=drv.pos()
+        if p[0]<300:cap=p;break
+    print('cap',drv.pos(),flush=True)
+    # throw with retry
+    for t in range(3):
+        _os_key('left',True);time.sleep(0.1);_os_key('left',False);time.sleep(0.4)
+        drv.tap('z',0.5);time.sleep(1.4)
+        if not carrying():
+            print('thrown boards',sorted(boards()),flush=True)
+            break
+print('FINAL boards',sorted(boards()),flush=True)

@@ -1,0 +1,13 @@
+OPERATOR HINT — precise tile mechanics (sanctioned, from room internals — reliable):
+
+1. A tile flips exactly once per ENTRY — the trigger is the tile's vertical centerline, not the whole tile. Standing near a tile edge without crossing its center does NOT flip it.
+
+2. The flip cycle is X(blue) -> O(red) -> triangle(green) — and the triangle state is LOCKED: further crossings do nothing, the tile can never become red again on its own. Worse: over-flipping a red tile to triangle ZEROES your victory progress entirely.
+
+3. Therefore: any crossing plan that risks touching an already-red tile is fatal. Cross each tile EXACTLY once — no more.
+
+4. The reset is free and unlimited: touching the completion trigger zone on the east side of the field with an incomplete board resets ALL tiles back to blue X. Use it freely — a failed attempt costs nothing but the walk.
+
+5. Your measured slide edges plus these rules make this a pure parity/path problem: plan a route where every tile's centerline is crossed an odd number of times total, red tiles are never re-entered, and the final slide ends inside the field so you can walk to the trigger zone.
+
+Do not end your turn for any reason — no summaries, no handoffs. notes.md memory, playlog.md whys. No wiki/walkthrough/game-file reading. Continue toward Snowdin town and beyond.

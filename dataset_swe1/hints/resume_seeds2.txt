@@ -1,0 +1,18 @@
+You are playing Undertale autonomously on this machine. Full context is in runs/devin_swe1/notes.md and runs/devin_swe1/playlog.md — read them first. You are in room_water5 working the floating-seed bridge puzzle. Your mechanic understanding is now correct. Here is the exact room geometry, extracted from the vanilla game data — trust it over your observations:
+
+THE WATER CHANNEL (verified in game data):
+- The channel runs north-south at columns x200, x220, x240, x260 — exactly 4 water cells wide.
+- Rows y240, 260, 280, 300, 320, 340 are the ONLY rows where the channel is cleanly 4 cells wide with solid bank on BOTH sides (water-stop markers line the west edge at x180 and east edge at x280).
+- Rows above y240 (y100-220) are narrower or irregular — a horizontal 4-bridge CANNOT fit there. Stop testing row 150 entirely; it is geometrically impossible.
+- Seeds snap to the 20px grid — "row 250" does not exist. Valid rows are exactly y240, 260, 280, 300, 320, 340.
+
+THE SOLUTION RECIPE:
+1. Pick ONE target row in {240,260,280,300,320,340}.
+2. Stand on the EAST bank at that row, face WEST, pick up a seed, throw it west. It slides across and parks at x200 (stopped by the west-edge stop marker).
+3. Throw a second seed west down the SAME row — it stops against the first seed and parks at x220. Third fills x240. Fourth fills x260.
+4. Four contiguous seeds horizontally = bridge forms automatically (they lock and become walkable).
+5. Then walk onto the bridge from the east bank and cross west.
+
+KEY INSIGHT YOU MAY BE MISSING: seeds thrown down a lane STOP AGAINST already-parked seeds. You do not place each seed in its own column — you throw all four down the same row and they self-stack west-to-east. If your earlier "bridge" didn't connect anywhere, you probably built it in a row whose width isn't exactly 4, or vertically (vertical bridges are useless — the crossing is east-west).
+
+Reset with the bell blossom is free. Execute the recipe. Keep logging playlog.md.

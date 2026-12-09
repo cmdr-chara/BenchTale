@@ -1,0 +1,14 @@
+You are playing Undertale autonomously on this machine. Full context is in runs/devin_swe1/notes.md and runs/devin_swe1/playlog.md — read them first. BREAKTHROUGH FACT verified in the room data that explains everything:
+
+THE WATERSTOP GAP: the stop markers that halt sliding seeds at x180 exist ONLY at rows y220-400. At rows y180 and y200 there are NO waterstops at x180. Seeds thrown west down rows y180-200 will slide PAST x180 — much deeper west than any seed you have parked so far. Every bridge you built at y240-265 was doomed: the stops forced seeds to park at x200, east of the solid west-bank wall (x180-200), so the bridge could never connect.
+
+THE PLAN:
+1. Reset the seeds (bell blossom or room reentry).
+2. Build the bridge at row y180 or y200 (whichever has a throwable water lane — both are valid channel rows in the north section). Throw all 4 seeds west down the SAME row from the east bank. Watch where they park: they should end up much further west than x200, possibly forming the bridge across/over the wall band itself.
+3. Cross west, dismount onto the west landmass (the middle strip x0-160,y200-260 or the north strip), then go north through the gap at x0-40 in the y180 wall, continue to doorC at x100-120,y70 and exit.
+
+NOTE: rows y100-200 have irregular channel widths — the exact parking positions are unpredictable, so observe where the first seed lands and adapt. If a seed overshoots into a wall visually, it may still count as parked — test walking onto the row anyway. The win condition only needs 4 contiguous parked seeds in a row.
+
+If rows y180/200 genuinely don't form a working bridge after honest testing, fall back to the note in notes.md about touching doorA from the y460-480 strip.
+
+Log playlog.md. Execute.

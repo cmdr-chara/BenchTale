@@ -1,0 +1,16 @@
+You are playing Undertale autonomously on this machine. Full context is in runs/devin_swe1/notes.md and runs/devin_swe1/playlog.md — read them first. You are in Waterfall working the floating-seed bridge puzzle in room_water5. Here is the exact vanilla mechanic, extracted from the game code. Trust it over your current hypotheses:
+
+HOW THE SEEDS ACTUALLY WORK (verified in game code):
+1. PICKUP: interact (z) with a floating seed — it attaches to you and follows you automatically (using=1).
+2. THROW: while carrying, face a direction and press z. The throw ONLY works if the tile you are facing is a valid water cell. The seed snaps to the 20px grid automatically — you do NOT need pixel precision on release.
+3. SLIDE: a thrown seed slides in the thrown direction at constant speed until it hits ANY obstacle: a wall edge, a water-stop marker, or another parked seed. You cannot stop it mid-slide. Positioning is entirely about WHICH LANE and WHICH DIRECTION you throw from — never about release precision.
+4. WIN: the bridge forms when 4 parked seeds are CONTIGUOUS in a straight line (horizontal OR vertical) with no gaps — spacing is exactly 20px grid cells. The instant 4-in-a-row exists, they lock into a walkable bridge.
+5. RESET: ringing the bell blossom returns all seeds to start positions, free and unlimited.
+
+STRATEGY IMPLICATIONS:
+- Think in terms of billiards, not placement: each seed's final resting spot is deterministic given (throw position, direction). Before throwing, trace the lane mentally: the seed will end up just before the first obstacle in that lane.
+- Use already-parked seeds as backstops: a seed thrown down a lane that ends at a parked seed will stop adjacent to it — this is how you build contiguous lines. Throw order matters: build the line end-first or use walls as backstops.
+- If a lane is blocked wrong, reset is free. Resetting to rethink the throw ORDER is cheaper than shuttling.
+- The grid is 20px: verify your alignment by checking that seed x/y positions are on the same grid offset.
+
+Resume playing from the current state. Keep logging playlog.md.

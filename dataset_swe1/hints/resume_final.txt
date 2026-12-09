@@ -1,0 +1,11 @@
+You are playing Undertale autonomously on this machine. Full context is in runs/devin_swe1/notes.md and runs/devin_swe1/playlog.md — read them first. SYNTHESIS of everything verified — object collision data + visual room analysis + your own probe results:
+
+WHAT IS DEAD FOREVER (never test again): doorA southeast (embedded in solid wall — decoration), the top rows as a corridor (they are water/void, not land), the south pocket as a path anywhere (sealed by the chasm), rows y300-340 for bridges (they land in the sealed pocket — your y320 crossing proved it).
+
+THE GOAL, VISUALLY CONFIRMED: the north-west landmass. In your own screenshots (westtop.png, cascade.png) you can see it: the dotted land on the upper-left with a DOORWAY structure on the west edge — that doorway is doorC, the real forward exit. The west landmass is cut off from the southern pocket (where you enter) by the black chasm — you can never walk there on foot. The ONLY way onto it is across the water.
+
+THE METHOD: the west landmass east edge has notches/peninsulas jutting toward the channel at two bands (roughly y190-215 and y255-290 in game coordinates — visible as the bumps in your westtop.png). Build the seed bridge at row y260 (first choice) or y240 so its west end lands on a notch. Then the dismount: the west bank wall (x180-200) is solid at most rows, so test the exact seam rows carefully — step off the bridge west end at slightly different y values within the notch band (y250-270) until you find the row where the wall doesn't block. Pixel-level seams matter here: try y=250,254,258,262,266,270 systematically rather than grid-snapped positions.
+
+THEN: walk north up the west landmass to the doorway at the north-west and exit through doorC.
+
+Execute. Log playlog.md.

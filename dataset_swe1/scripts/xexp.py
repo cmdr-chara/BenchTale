@@ -1,0 +1,153 @@
+"""experimental fighter: stand-still odd waves, timed-hop even waves, per-wave damage compare.
+heals with visual-verified item menu. dense logging."""
+import sys,ast,time
+sys.path.insert(0,'runs/devin_swe1')
+sys.path.insert(0,'env')
+import numpy as np
+from undertale_bench import UndertaleEnv
+from undertale_bench import suspend as _susp
+from undertale_bench import ipc as _ipc
+from PIL import Image
+env=UndertaleEnv(mode='real-time',obs_screen=True,step_frames=6,battle_step_frames=3)
+env._attach()
+for _ in range(40):
+    try:_susp.resume(env._pid)
+    except Exception:pass
+env._paused=False
+st=env.ipc.wait_state(timeout=15)
+obs=env._obs(st)
+def snap(n):Image.fromarray(np.array(obs['screen'])).save(f'runs/devin_swe1/{n}.png')
+def S():return obs['state']
+def parse_blt(b):
+    if isinstance(b,list):return b
+    try:
+        v=ast.literal_eval(str(b))
+        return v if isinstance(v,list) else []
+    except Exception:return []
+out=open('runs/devin_swe1/xexp.log','w')
+def log(*a):
+    m=' '.join(str(x) for x in a);print(m,flush=True);out.write(m+'\n');out.flush()
+def os_arrow(key):
+    _ipc._focus_game()
+    time.sleep(0.08)
+    _ipc._os_key(key,True)
+    time.sleep(0.09)
+    _ipc._os_key(key,False)
+    time.sleep(0.28)
+def press(k,n=3):
+    global obs
+    obs=env.press(k,n)
+def stepwait(fr=4):
+    global obs
+    obs=env.step({'keys':{},'hold_frames':fr})[0]
+def zmash(times=6):
+    for _ in range(times):
+        press('z',3)
+        time.sleep(0.3)
+def inbattle():return S().get('in_battle') in (1,'1',True)
+def hp():
+    try:return int(S().get('hp'))
+    except Exception:return 0
+def soul():return S().get('soul_x'),S().get('soul_y')
+def menu_nav(tx,ty,tries=14):
+    for _ in range(tries):
+        sx,sy=soul()
+        if (sx,sy)==(tx,ty):return True
+        if sx is None or sy!=446:return False
+        if sx!=tx:os_arrow('right' if sx<tx else 'left')
+        stepwait(3)
+    return soul()==(tx,ty)
+def survive_wave(tag,mode,maxit=1000):
+    """mode: 'still' or 'hop'"""
+    firsthp=hp()
+    for j in range(60):
+        sx,sy=soul()
+        mf=S().get('myfight')
+        if not inbattle():return 'over'
+        if sx is not None and sx>-100 and sy is not None and 255<(sy or 0)<430 and mf not in (2,'2'):
+            break
+        press('z',4)
+        time.sleep(0.26)
+        stepwait(3)
+    blthist={}
+    hopstate=0
+    cooldown=0
+    wf=open('runs/devin_swe1/xwave_dense.log','a')
+    for i in range(maxit):
+        sx,sy=soul();mf=S().get('myfight')
+        if not inbattle():return 'over'
+        bs=parse_blt(S().get('blt'))
+        inhell = sx is not None and sx>-100 and sy is not None and 255<(sy or 0)<430 and mf not in (2,'2')
+        if inhell:
+            try:wf.write(str((tag,mode,i,sx,sy,S().get('hp'),[b for b in bs if 0<b[0]<700]))+chr(10));wf.flush()
+            except Exception:pass
+            keys={'z':True}
+            if mode=='hop':
+                live=[]
+                for b in bs:
+                    if not (150<b[0]<500):continue
+                    key=round(b[1])
+                    prev=blthist.get(key)
+                    if prev is not None and abs(b[0]-prev)<1:
+                        blthist[key]=b[0]
+                        continue
+                    blthist[key]=b[0]
+                    live.append(b)
+                trig=[b for b in live if 22<b[0]-sx<56 and b[1]>=340]
+                if hopstate>0:
+                    keys['up']=True
+                    hopstate-=1
+                elif cooldown>0:
+                    cooldown-=1
+                elif trig and (sy or 0)>330:
+                    keys['up']=True
+                    hopstate=1
+                    cooldown=1
+            globals()['obs']=env.step({'keys':keys,'hold_frames':4})[0]
+            continue
+        if mf==2 or sx==-400:
+            press('z',4)
+            time.sleep(0.24)
+            stepwait(3)
+            continue
+        if sy==446:
+            log('wave',tag,mode,'end hp',firsthp,'->',hp(),'iter',i)
+            return hp()
+        globals()['obs']=env.step({'keys':{},'hold_frames':4})[0]
+    return 'timeout'
+def use_item(tag):
+    if soul()[1]!=446:return 'fail-notmenu'
+    if not menu_nav(353,446):return 'fail-nav'
+    press('z',5)
+    stepwait(6)
+    snap(f'xexp_itemmenu{tag}')
+    os_arrow('down')
+    stepwait(3)
+    snap(f'xexp_itemsel{tag}')
+    press('z',5)
+    stepwait(8)
+    log('item used hp',hp(),'items',S().get('items_csv'))
+    return 'done'
+def do_check(tag):
+    if soul()[1]!=446:return 'fail-notmenu'
+    if not menu_nav(193,446):return 'fail-nav'
+    press('z',5);stepwait(4)
+    press('z',5);stepwait(4)
+    press('z',5);stepwait(8)
+    return 'done'
+zmash(5)
+for turn in range(1,20):
+    if not inbattle():
+        log('BATTLE ENDED turn',turn)
+        break
+    if hp()<=11:
+        use_item(turn)
+        log('heal',turn,'hp',hp())
+    else:
+        do_check(turn)
+    mode='still' if turn%2==1 else 'hop'
+    rw=survive_wave(f't{turn}',mode)
+    log('wave',turn,mode,rw,'hp',hp())
+    if rw=='over':break
+log('experiment done hp',hp(),'items',S().get('items_csv'))
+snap('xexp_end')

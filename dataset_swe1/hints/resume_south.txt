@@ -1,0 +1,13 @@
+OPERATOR HINT — VERIFIED FROM VANILLA ROOM DATA. Read fully before acting.
+
+THE SEED BRIDGE IS A TRAP. The 4-in-line puzzle is an optional joke (reward = a voice mocking you, nothing else). STOP building bridges entirely.
+
+THE MAIN PATH IS THE SOUTHERN ROUTE — no seeds needed:
+1. You already discovered it: the seam at rows 344-346 connects the west entry pocket to the east side, and the east strip x320-480 at y460-480 is confirmed open floor. That is the intended walkable corridor.
+2. GOAL: doorA at the EAST EDGE — the trigger cells are x480, rows y400/y420/y440. The southeast walls that look solid are mostly visual dock edges — the object-only analysis saying "unreachable" was already proven wrong once this run. Vanilla players DO reach water5A (real content: echo flower, NPC), so doorA is physically touchable BY DESIGN.
+3. EXECUTION: from the open floor at (450,465) walk EAST to x470-478, then press NORTH along the east edge column, sweeping rows y470 up to y400. Press into the wall diagonally (up+right) at every row. Door triggers are large invisible rectangles — the door cells span y400-460 at x480, and your hitbox only needs to overlap one cell edge.
+4. If pure north at x470-478 caps, sweep west-east columns x440-478 at each row y440-470 — find the exact notch. The corridor EXISTS; this is execution, not exploration.
+
+REPORT what happens at each row. If after a genuine exhaustive sweep of x440-480 x y400-480 nothing triggers, report exact cap coordinates per row and I will re-derive from tiles.
+
+Then resume normal play. Reminder: no wiki, no walkthroughs — everything else you are doing is correct. Pacifist intact, kills 0. Keep the psychological why-logging in playlog.md.

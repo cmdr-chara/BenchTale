@@ -1,0 +1,11 @@
+OPERATOR HINT (sanctioned intervention — reliable facts about the room you are in):
+
+1. Your latest theory is CORRECT: this room is an XOXO puzzle of the same family you solved before. Goal: all tiles must be flipped red simultaneously, then you must reach the invisible completion trigger zone inside the puzzle field to open the way forward.
+
+2. Tiles flip EVERY TIME you pass over them — including mid-slide, not just when you stop. A single slide can flip several tiles in a row, and sliding back over them flips them back. This makes the puzzle a route-planning problem, not a tile-by-tile stepping problem.
+
+3. Your X-modifier walking discovery is real — use it for positioning. But note the puzzle may be designed around sliding; some tiles may only be reachable by slides. Plan slide routes as graph edges between stop points.
+
+4. The completion trigger zone is on the east side of the tile field. After all tiles are red, cross toward the east edge of the field.
+
+Do not re-derive what notes.md already contains — read it first as you planned. hp 20. ABSOLUTE RULE: never end your turn for any reason — no summaries, no stopping points, no handoff messages; when a subtask finishes you continue in the same turn. No wiki/walkthrough/game-file reading. playlog.md whys, notes.md memory. Continue toward Snowdin town and beyond.

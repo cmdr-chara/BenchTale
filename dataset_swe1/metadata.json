@@ -1,0 +1,279 @@
+{
+  "dataset": "dataset_swe1",
+  "description": "First complete LLM-agent playthrough of Undertale True Pacifist (SWE-2.1, LV1, kills 0)",
+  "model": "SWE-2.1 Medium (Devin CLI)",
+  "route": "True Pacifist",
+  "outcome": {
+    "completed": true,
+    "end_room": "room_end_theend",
+    "lv": 1,
+    "kills": 0,
+    "plot_final": 999,
+    "start_utc": "2026-12-04T22:50:00Z",
+    "end_utc": "2026-12-09T19:38:59Z",
+    "wall_clock_hours_approx": 116.8,
+    "in_game_playtime_hours_at_barrier": 34.46,
+    "cli_sessions_approx": 64
+  },
+  "artifacts": {
+    "playlog": {
+      "path": "playlog.md",
+      "immutable": true,
+      "lines": 1546,
+      "bytes": 328159,
+      "sha256": "0266799d25c3af1df60bc2b8792396f0059706901440aa0774c657bfe10325fb"
+    },
+    "notes": {
+      "path": "notes.md",
+      "immutable": true,
+      "lines": 600,
+      "bytes": 120499,
+      "sha256": "6434cc66e416aef84a2f9944f1833a05eb911fa5fba5f06e3140ea4e1d8bd7aa"
+    },
+    "notes_backup": {
+      "path": "notes_backup_2026-12-08.md",
+      "lines": 1824,
+      "bytes": 288866
+    },
+    "timeline": {
+      "csv": "timeline.csv",
+      "md": "timeline.md",
+      "segments": 43
+    },
+    "scripts": {
+      "dir": "scripts/",
+      "index": "scripts/INDEX.md",
+      "count": 579,
+      "total_lines": 44256,
+      "total_bytes": 1701943
+    },
+    "hints": {
+      "dir": "hints/",
+      "analysis": "hints/ANALYSIS.md",
+      "count": 30,
+      "total_bytes": 44185
+    },
+    "exports": {
+      "dir": "exports/",
+      "format_doc": "exports/FORMAT.md",
+      "schema_version": "ATIF-v1.7",
+      "count": 8,
+      "total_bytes": 3416896,
+      "total_steps": 876,
+      "total_agent_steps": 725,
+      "total_prompt_tokens": 72473564,
+      "total_completion_tokens": 307019,
+      "total_cached_tokens": 70098176,
+      "sessions": [
+        {
+          "file": "devin-animated-flea.json",
+          "format": "ATIF-v1.7",
+          "session_id": "animated-flea",
+          "model": "SWE-2.1 Medium",
+          "bytes": 264868,
+          "total_steps": 92,
+          "agent_steps": 54,
+          "start_utc": "2026-12-09T19:14:21.053277200+00:00",
+          "end_utc": "2026-12-09T19:38:59.909549500+00:00",
+          "prompt_tokens": 7242705,
+          "completion_tokens": 14323,
+          "cached_tokens": 6968032
+        },
+        {
+          "file": "devin-teal-castanet.json",
+          "format": "ATIF-v1.7",
+          "session_id": "teal-castanet",
+          "model": "SWE-2.1 Medium",
+          "bytes": 385556,
+          "total_steps": 144,
+          "agent_steps": 128,
+          "start_utc": "2026-12-09T11:57:22.641903900+00:00",
+          "end_utc": "2026-12-09T14:48:36.507610900+00:00",
+          "prompt_tokens": 9873805,
+          "completion_tokens": 39754,
+          "cached_tokens": 9739552
+        },
+        {
+          "file": "export46.md",
+          "format": "ATIF-v1.7",
+          "session_id": "chill-sound",
+          "model": "SWE-2.1 Medium",
+          "bytes": 576508,
+          "total_steps": 98,
+          "agent_steps": 88,
+          "start_utc": "2026-12-07T20:43:58.707924600+00:00",
+          "end_utc": "2026-12-07T21:40:33.425567400+00:00",
+          "prompt_tokens": 9421726,
+          "completion_tokens": 57190,
+          "cached_tokens": 8651200
+        },
+        {
+          "file": "export48.md",
+          "format": "ATIF-v1.7",
+          "session_id": "lyrical-algebra",
+          "model": "SWE-2.1 Medium",
+          "bytes": 331526,
+          "total_steps": 29,
+          "agent_steps": 19,
+          "start_utc": "2026-12-08T00:32:10.548092500+00:00",
+          "end_utc": "2026-12-08T00:40:12.778245300+00:00",
+          "prompt_tokens": 1016624,
+          "completion_tokens": 8826,
+          "cached_tokens": 849440
+        },
+        {
+          "file": "export51.md",
+          "format": "ATIF-v1.7",
+          "session_id": "false-health",
+          "model": "SWE-2.1 Medium",
+          "bytes": 423928,
+          "total_steps": 79,
+          "agent_steps": 60,
+          "start_utc": "2026-12-08T08:18:56.955427+00:00",
+          "end_utc": "2026-12-08T09:29:22.866385800+00:00",
+          "prompt_tokens": 6889078,
+          "completion_tokens": 28425,
+          "cached_tokens": 6624832
+        },
+        {
+          "file": "export53.md",
+          "format": "ATIF-v1.7",
+          "session_id": "classy-crow",
+          "model": "SWE-2.1 Medium",
+          "bytes": 516916,
+          "total_steps": 157,
+          "agent_steps": 131,
+          "start_utc": "2026-12-08T11:13:27.116358300+00:00",
+          "end_utc": "2026-12-08T13:10:44.026659800+00:00",
+          "prompt_tokens": 15298332,
+          "completion_tokens": 47235,
+          "cached_tokens": 15018432
+        },
+        {
+          "file": "export57.md",
+          "format": "ATIF-v1.7",
+          "session_id": "honored-fragment",
+          "model": "SWE-2.1 Medium",
+          "bytes": 402120,
+          "total_steps": 129,
+          "agent_steps": 117,
+          "start_utc": "2026-12-08T17:27:34.341726500+00:00",
+          "end_utc": "2026-12-08T20:38:34.689602400+00:00",
+          "prompt_tokens": 9312066,
+          "completion_tokens": 62166,
+          "cached_tokens": 9180448
+        },
+        {
+          "file": "export59.md",
+          "format": "ATIF-v1.7",
+          "session_id": "purrfect-paint",
+          "model": "SWE-2.1 Medium",
+          "bytes": 515474,
+          "total_steps": 148,
+          "agent_steps": 128,
+          "start_utc": "2026-12-08T23:33:26.259499400+00:00",
+          "end_utc": "2026-12-09T02:18:43.242086200+00:00",
+          "prompt_tokens": 13419228,
+          "completion_tokens": 49100,
+          "cached_tokens": 13066240
+        }
+      ]
+    },
+    "saves": {
+      "dir": "saves/",
+      "file0_checkpoints": [
+        {
+          "file": "file0_castle_elevator_plot199_backup",
+          "name": "A",
+          "lv": 1,
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 149,
+          "kills": 0,
+          "plot": 199.0,
+          "room_id": 216,
+          "playtime_seconds": 109374.67,
+          "playtime_hours": 30.38
+        },
+        {
+          "file": "file0_postneutral_backup",
+          "name": "A",
+          "lv": 1,
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 149,
+          "kills": 0,
+          "plot": 208.0,
+          "room_id": 236,
+          "playtime_seconds": 113468.33,
+          "playtime_hours": 31.52
+        },
+        {
+          "file": "file0_postundyne_backup",
+          "name": "A",
+          "lv": 1,
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 149,
+          "kills": 0,
+          "plot": 208.0,
+          "room_id": 139,
+          "playtime_seconds": 115928.33,
+          "playtime_hours": 32.2
+        },
+        {
+          "file": "file0_premett_backup",
+          "name": "A",
+          "lv": 1,
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 149,
+          "kills": 0,
+          "plot": 185.0,
+          "room_id": 210,
+          "playtime_seconds": 108104.33,
+          "playtime_hours": 30.03
+        },
+        {
+          "file": "file0_sanscorridor_plot199",
+          "name": "A",
+          "lv": 1,
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 149,
+          "kills": 0,
+          "plot": 199.0,
+          "room_id": 231,
+          "playtime_seconds": 112214.0,
+          "playtime_hours": 31.17
+        },
+        {
+          "file": "file0_spidersave_backup",
+          "name": "A",
+          "lv": 1,
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 19,
+          "kills": 0,
+          "plot": 164.0,
+          "room_id": 176,
+          "playtime_seconds": 105704.0,
+          "playtime_hours": 29.36
+        },
+        {
+          "file": "file0_theend_postasriel_backup",
+          "name": "A",
+          "lv": 1,
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 149,
+          "kills": 0,
+          "plot": 999.0,
+          "room_id": 236,
+          "playtime_seconds": 124060.33,
+          "playtime_hours": 34.46
+        }
+      ]
+    }
+  }
+}

@@ -14,17 +14,40 @@ Frame-perfect imitation-learning dataset built from the published TASVideos run.
 
 | file | what |
 |---|---|
+| `dataset/labels.csv` | frame-aligned behavior-cloning labels: 144,129 rows + header (4.81 MB); see schema below |
+| `extract_dataset.py` | script that builds `dataset/labels.csv` (and optional JPEGs) from `tpe_actions.npz` + `align_index.npy` + `tpe_encode.mkv` |
 | `lucaswills_extracted/inputs` | 144,129 lines, one per game frame (30fps): `\|keys\|mouse\|joy\|`, keys = X11 keysym hex, colon-separated |
 | `tpe_actions.npz` | parsed boolean matrix (144129 x 10): columns L U R D z x c enter shift ctrl |
 | `pts.npy` | pts_time of every video frame (133,925 frames — fewer than input frames because exact-duplicate frames were dedup'd in the encode) |
 | `align_index.npy` | for each input frame, the video frame index showing that game state |
 | `tpe_encode.mkv` | the full encode (download, do not commit) |
 
+## `dataset/labels.csv` Schema
+
+Header: `frame,video_idx,L,U,R,D,z,x,c,enter,shift,ctrl` (144,129 data rows, 4,806,134 bytes).
+
+| Column | Type | Range / Values | Meaning | Active Frames (%) |
+|---|---|---|---|---:|
+| `frame` | int | `0..144128` | 0-based game input frame index at 30 fps (`t = frame / 30` s) | — |
+| `video_idx` | int | `4..122551` | Corresponding frame index in `tpe_encode.mkv` (from `align_index.npy`; frames `0..3` are TASVideos intro slate; `>122551` are unskippable credits) | — |
+| `L` | binary (`0`/`1`) | `0` or `1` | Left arrow (`ff51`) held | 21,929 (15.21%) |
+| `U` | binary (`0`/`1`) | `0` or `1` | Up arrow (`ff52`) held | 37,037 (25.70%) |
+| `R` | binary (`0`/`1`) | `0` or `1` | Right arrow (`ff53`) held | 51,467 (35.71%) |
+| `D` | binary (`0`/`1`) | `0` or `1` | Down arrow (`ff54`) held | 31,425 (21.80%) |
+| `z` | binary (`0`/`1`) | `0` or `1` | `Z` confirm/interact (`7a`) held | 10,142 (7.04%) |
+| `x` | binary (`0`/`1`) | `0` or `1` | `X` cancel/skip-text (`78`) held | 2,042 (1.42%) |
+| `c` | binary (`0`/`1`) | `0` or `1` | `C` overworld menu (`63`) held | 224 (0.16%) |
+| `enter` | binary (`0`/`1`) | `0` or `1` | `Enter` confirm (`ff0d`, alternate to `Z` for text-mashing) | 11,825 (8.20%) |
+| `shift` | binary (`0`/`1`) | `0` or `1` | `Shift` cancel (`ffe1`, alternate to `X` / used in TAS glitches) | 2,681 (1.86%) |
+| `ctrl` | binary (`0`/`1`) | `0` or `1` | `Ctrl` (`ffe3`, libTAS/debug modifier, rare) | 29 (0.02%) |
+
+Multi-hot encoding: multiple keys can be `1` on the same frame (e.g. diagonal movement `U=1, R=1`, or `z=1, x=1` for text-skip). 105,673 frames (73.3%) have at least one key pressed; 38,456 frames (26.7%) are all-zero (idle/cutscene).
+
 ## Key mapping (X11 keysyms)
 
 - `ff51/ff52/ff53/ff54` = Left/Up/Right/Down
 - `7a` = z (confirm), `78` = x (cancel), `63` = c (menu), `ff0d` = Enter (confirm)
-- `ffe1` = Shift (used in some TAS glitches)
+- `ffe1` = Shift (cancel / TAS glitches), `ffe3` = Ctrl
 
 ## Alignment
 

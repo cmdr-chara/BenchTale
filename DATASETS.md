@@ -19,6 +19,7 @@ Overview of all machine-learning and agent-research datasets tracked in this rep
 - **Failure-Mode Taxonomy**: [`dataset_swe1/hints/ANALYSIS.md`](dataset_swe1/hints/ANALYSIS.md) catalogs all 30 operator prompts (`resume_*.txt`), what wall each addressed, operator misdirects (`room_water5`), and time to breakthrough.
 - **Reasoning Traces (ATIF v1.7)**: [`dataset_swe1/exports/FORMAT.md`](dataset_swe1/exports/FORMAT.md) documents the 8 full session trajectories (725 agent steps, 72.5M prompt tokens, 96.4% cache hit rate).
 - **Machine-Readable Stats**: [`dataset_swe1/metadata.json`](dataset_swe1/metadata.json) provides verified counts, byte sizes, SHA-256 hashes of immutable artifacts, export token totals, and `file0` checkpoint metadata.
+- **UTDR-Toolkit SFT Converter**: [`scripts/build_utdr_sft.py`](scripts/build_utdr_sft.py) exports `dataset_swe1` (+ optional subsampled `tas_data`) into `train.jsonl`/`validation.jsonl`/`test.jsonl` matching the `cmdr-chara/utdr-dataset-toolkit` `chat-example.schema.json` format with normalized cross-split deduplication.
 
 ### 2. `tas_data/` (Expert Action Distribution)
 - [`tas_data/dataset/labels.csv`](tas_data/dataset/labels.csv) — 144,129 frame-aligned rows (`frame,video_idx,L,U,R,D,z,x,c,enter,shift,ctrl`); exact column schema & key frequencies documented in [`tas_data/README.md`](tas_data/README.md).

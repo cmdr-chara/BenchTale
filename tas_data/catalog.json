@@ -1,7 +1,7 @@
 {
   "schema": "10-bit multi-hot Undertale keys: L,U,R,D,z,x,c,enter,shift,ctrl at 30fps",
-  "total_runs": 5,
-  "total_frames": 1200926,
+  "total_runs": 9,
+  "total_frames": 1863928,
   "runs": [
     {
       "id": "4043M",
@@ -90,6 +90,122 @@
       "action_changes": 67105,
       "actions_file": "movies/all_major_endings_5745M_actions.csv.gz",
       "ltm_filename": "oceanbagel,svool_gsviv_,duuuuude5,bluemushroom64,chair-undertale-ame.ltm"
+    },
+    {
+      "id": "7302M",
+      "slug": "neutral_ngplus_7302M",
+      "category": "Neutral ending, newgame+",
+      "authors": "LukeSaward, hyasynthesized",
+      "duration": "34:46.483",
+      "published": "2026-05-09",
+      "glitchless": false,
+      "tasvideos_url": "https://tasvideos.org/7302M",
+      "ltm_url": "https://tasvideos.org/7302M?handler=Download",
+      "archive_video": "https://archive.org/download/undertale-tas-neutralending_ngplus-lukesaward_hyasynthesized/undertale-tas-neutralending_ngplus-lukesaward_hyasynthesized.mp4",
+      "youtube": "https://www.youtube.com/watch?v=QHNGENfS0SU",
+      "frames": 62625,
+      "active_frames": 22355,
+      "action_changes": 9433,
+      "actions_file": "movies/neutral_ngplus_7302M_actions.csv.gz",
+      "ltm_filename": "lukesaward_hyasynthesized-undertale-neutralending_ngplus.ltm"
+    },
+    {
+      "id": "4708M",
+      "slug": "genocide_minconfirms_4708M",
+      "category": "Genocide ending, minimum confirms",
+      "authors": "duuuuude5",
+      "duration": "1:22:29.951",
+      "published": "2022-06-11",
+      "glitchless": false,
+      "tasvideos_url": "https://tasvideos.org/4708M",
+      "ltm_url": "https://tasvideos.org/4708M?handler=Download",
+      "archive_video": "https://archive.org/download/undertale-genocide_minconfirms-duuuuude5/undertale-genocide_minconfirms-duuuuude5.mp4",
+      "youtube": "https://www.youtube.com/watch?v=c2VI1sZd5Zg",
+      "frames": 148512,
+      "active_frames": 65173,
+      "action_changes": 26286,
+      "actions_file": "movies/genocide_minconfirms_4708M_actions.csv.gz",
+      "ltm_filename": "duuuuude5-undertale-genocide_minconfirms.ltm"
+    },
+    {
+      "id": "6060M",
+      "slug": "opposite_endings_6060M",
+      "category": "Opposite endings, playaround",
+      "authors": "duuuuude5",
+      "duration": "4:03:05.567",
+      "published": "2024-03-04",
+      "glitchless": false,
+      "tasvideos_url": "https://tasvideos.org/6060M",
+      "ltm_url": "https://tasvideos.org/6060M?handler=Download",
+      "archive_video": "https://archive.org/download/undertale-windows-tas-oppositeendings_playaround-duuuuude5/undertale-windows-tas-oppositeendings_playaround-duuuuude5.mp4",
+      "youtube": "https://www.youtube.com/watch?v=Y0f0L1co50w",
+      "frames": 437596,
+      "active_frames": 316473,
+      "action_changes": 174660,
+      "actions_file": "movies/opposite_endings_6060M_actions.csv.gz",
+      "ltm_filename": "duuuuude5-undertale-windows-tas-oppositeendings_playaround.ltm"
+    },
+    {
+      "id": "7419S",
+      "slug": "hard_mode_7419S",
+      "category": "Hard mode (Playground)",
+      "authors": "IAmAnIssue",
+      "duration": "07:54.200",
+      "published": "2022-04-02",
+      "glitchless": false,
+      "tasvideos_url": "https://tasvideos.org/7419S",
+      "ltm_url": "https://tasvideos.org/7419S?handler=Download",
+      "archive_video": null,
+      "youtube": null,
+      "frames": 14269,
+      "active_frames": 5329,
+      "action_changes": 1591,
+      "actions_file": "movies/hard_mode_7419S_actions.csv.gz",
+      "ltm_filename": "hard_mode.ltm"
     }
-  ]
+  ],
+  "video_only_references": {
+    "note": "Human no-hit / long-form video references (no .ltm input file; useful for VLM visual reference or Inverse Dynamics pseudo-labeling).",
+    "merg_no_hit": {
+      "author": "Merg",
+      "playlist": "https://www.youtube.com/playlist?list=PLFlcvQw1GNxUiEddIFaaRKKIIYgn5_SdW",
+      "videos": [
+        {
+          "title": "Undertale - No Hit Sans",
+          "boss_or_scope": "Sans (Genocide)",
+          "url": "https://www.youtube.com/watch?v=2QlYKKiT4Js"
+        },
+        {
+          "title": "Undertale - No Hit Flowey (2 Segments)",
+          "boss_or_scope": "Photoshop Flowey (Neutral)",
+          "url": "https://www.youtube.com/watch?v=8jmptY4uCkk"
+        },
+        {
+          "title": "Undertale - No Hit Hard Mode",
+          "boss_or_scope": "Hard Mode full run",
+          "url": "https://www.youtube.com/watch?v=RqHkWsZZyYE"
+        },
+        {
+          "title": "Undertale - No Hit Bosses Compilation - Part 1",
+          "boss_or_scope": "Bosses compilation",
+          "url": "https://www.youtube.com/watch?v=2EXjNRos68s"
+        },
+        {
+          "title": "The Ruins! Undertale No Hit Run (Pacifist) #1",
+          "boss_or_scope": "True Pacifist No Hit #1",
+          "url": "https://www.youtube.com/watch?v=Rjd9ZknjLrc"
+        },
+        {
+          "title": "No Hit Mad Mew Mew (Switch Exclusive)",
+          "boss_or_scope": "Mad Mew Mew (Nintendo Switch)",
+          "url": "https://www.youtube.com/watch?v=MYDMcQ-wt1k"
+        }
+      ]
+    },
+    "all_minor_endings_note": {
+      "status": "no_published_tas_ltm",
+      "detail": "No TASVideos .ltm exists for All Minor Endings / All 93 Endings; closest TASes are 5745M (All Major Endings, 10 endings) and 6060M (Opposite Endings). All 93 neutral ending variations are documented in wiki_data/undertale_wiki.jsonl.gz (Neutral Route / Endings).",
+      "human_speedrun_reference": "https://www.youtube.com/watch?v=QsYlkDzSR-s"
+    }
+  }
 }

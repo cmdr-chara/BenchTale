@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import csv
 import glob
+import gzip
 import hashlib
 import json
 import os
@@ -239,6 +240,58 @@ def extract_tas_examples(repo_root: Path, frames_dir: str | None, max_samples: i
     return records
 
 
+SYSTEM_WIKI = (
+    "You are an expert Undertale encyclopedia assistant covering all routes, major and minor endings, "
+    "enemies, items, mechanics, secrets, and console exclusives (PC, PlayStation, Nintendo Switch, Xbox). "
+    "Answer accurately and concisely."
+)
+
+
+def extract_wiki_examples(repo_root: Path, max_chunk_chars: int = 3500) -> list[dict]:
+    """Convert wiki_data/undertale_wiki.jsonl.gz (CC BY-SA 4.0) into wiki_knowledge SFT examples."""
+    wiki_path = repo_root / "wiki_data" / "undertale_wiki.jsonl.gz"
+    if not wiki_path.is_file():
+        return []
+    records: list[dict] = []
+    with gzip.open(wiki_path, "rt", encoding="utf-8") as gz:
+        for line in gz:
+            if not line.strip():
+                continue
+            art = json.loads(line)
+            title = art["title"]
+            url = art.get("url", "")
+            text = art.get("text", "").strip()
+            if len(text) < 80:
+                continue
+            # Split by level-2 sections (## ...) so large pages (Endings, Neutral Route, bosses) stay focused
+            parts = re.split(r"(?m)^(?=## )", text)
+            for idx, part in enumerate(parts):
+                part = part.strip()
+                if len(part) < 80:
+                    continue
+                if part.startswith("## "):
+                    first_nl = part.find("\n")
+                    sec_title = part[3:first_nl].strip() if first_nl != -1 else part[3:].strip()
+                    body = part[first_nl + 1 :].strip() if first_nl != -1 else ""
+                else:
+                    sec_title = "Overview"
+                    body = part
+                if len(body) < 60:
+                    continue
+                if len(body) > max_chunk_chars:
+                    body = body[:max_chunk_chars].rstrip() + "\n..."
+                user_prompt = (
+                    f"Explain Undertale wiki topic '{title}' — section: {sec_title}."
+                    if sec_title != "Overview"
+                    else f"Explain Undertale wiki topic '{title}' (mechanics, role, route/version details)."
+                )
+                assistant = f"{body}\n\n(Source: {url}, CC BY-SA 4.0)" if url else body
+                slug = re.sub(r"[^a-z0-9]+", "_", f"{title}_{sec_title}".lower()).strip("_")[:60]
+                rec_id = f"benchtale_wiki_{art['pageid']}_{idx}_{slug}"
+                records.append(make_record(rec_id, "wiki_knowledge", SYSTEM_WIKI, user_prompt, assistant))
+    return records
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build UTDR-compatible SFT JSONL splits from BenchTale.")
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[1])
@@ -247,6 +300,7 @@ def main() -> int:
     parser.add_argument("--test-ratio", type=float, default=0.05)
     parser.add_argument("--max-atif-per-export", type=int, default=80)
     parser.add_argument("--include-tas", action="store_true", help="Include subsampled TAS action-transition examples")
+    parser.add_argument("--no-wiki", action="store_true", help="Skip wiki_data/undertale_wiki.jsonl.gz even if present")
     parser.add_argument("--tas-max-samples", type=int, default=5000)
     parser.add_argument("--tas-frames-dir", type=str, default=None, help="Optional image dir to attach frame paths for VLM SFT")
     args = parser.parse_args()
@@ -258,6 +312,8 @@ def main() -> int:
     all_records.extend(extract_hint_examples(repo_root))
     all_records.extend(extract_atif_examples(repo_root, max_per_export=args.max_atif_per_export))
     all_records.extend(extract_script_examples(repo_root))
+    if not args.no_wiki:
+        all_records.extend(extract_wiki_examples(repo_root))
     if args.include_tas:
         all_records.extend(extract_tas_examples(repo_root, args.tas_frames_dir, args.tas_max_samples))
 

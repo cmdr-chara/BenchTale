@@ -13,8 +13,21 @@ def find_window() -> tuple[int, dict] | None:
     found: list[int] = []
 
     def cb(hwnd: int, _):
-        if win32gui.IsWindowVisible(hwnd) and win32gui.GetWindowText(hwnd) == WINDOW_TITLE:
+        if not win32gui.IsWindowVisible(hwnd):
+            return
+        title = win32gui.GetWindowText(hwnd)
+        if title in (WINDOW_TITLE, "Floweytale"):
             found.append(hwnd)
+            return
+        # Photoshop Flowey repeatedly rewrites/blanked the window title.  During
+        # that sequence the only stable identifier is the executable name.
+        try:
+            import win32process, psutil
+            _, pid = win32process.GetWindowThreadProcessId(hwnd)
+            if psutil.Process(pid).name().upper() == "UNDERTALE.EXE":
+                found.append(hwnd)
+        except Exception:
+            pass
 
     win32gui.EnumWindows(cb, None)
     if not found:

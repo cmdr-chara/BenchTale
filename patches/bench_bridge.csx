@@ -421,21 +421,50 @@ if (ue != -1 && instance_exists(ue)) { with (ue) { global.bench_cn = cn; } s += 
 // obj_* names below; avoids object_is_ancestor/break edge cases.
 s += "","" + q + ""blt"" + q + "":["";
 var bn = 0;
-var bpat = ""|obj_undynespear|obj_uspear|obj_rotspear|obj_spearbullet_follow|obj_risespearbullet|obj_blockbullet|obj_xbullet|obj_warplinebullet|obj_lavabullet|obj_spiderbullet|obj_donutbullet|obj_sunbullet|obj_meteorbullet|obj_megaflybullet|obj_frogbullet_ex|obj_sonbullet|obj_astigmatism_bullet|obj_butterflybullet|obj_doodlebullet|obj_handbullet_new|obj_bulletbomb|obj_asgorefakespear|obj_menubone|obj_menubone_bottom|obj_bonewall|obj_bonestab|obj_boneloop_v|obj_boneplat|obj_sans_bonebul|"";
+var bpat = ""|obj_undynespear|obj_uspear|obj_rotspear|obj_spearbullet_follow|obj_risespearbullet|obj_blockbullet|obj_xbullet|obj_warplinebullet|obj_lavabullet|obj_spiderbullet|obj_donutbullet|obj_croissant|obj_vertspider|obj_sunbullet|obj_meteorbullet|obj_megaflybullet|obj_frogbullet_ex|obj_sonbullet|obj_astigmatism_bullet|obj_butterflybullet|obj_doodlebullet|obj_handbullet_new|obj_bulletbomb|obj_asgorefakespear|obj_menubone|obj_menubone_bottom|obj_bonewall|obj_bonestab|obj_boneloop_v|obj_boneplat|obj_sans_bonebul|"";
 with (all)
 {
-    if (bn < 24)
+    if (bn < 40)
     {
         var onm = object_get_name(object_index);
         if (string_pos(""blt_"", onm) == 1 || string_pos(""|"" + onm + ""|"", bpat) > 0)
         {
             if (bn > 0) s += "","";
-            s += ""["" + string(round(x)) + "","" + string(round(y)) + ""]"";
+            var bc = 0;
+            if (onm == ""blt_dummybullet"") bc = 1;
+            if (onm == ""blt_dummyshot"") bc = 2;
+            if (onm == ""blt_dummymissle"") bc = 3;
+            if (onm == ""blt_dummyknife"") bc = 4;
+            if (onm == ""obj_spiderbullet"") bc = 10;
+            if (onm == ""obj_croissant"") bc = 11;
+            if (onm == ""obj_donutbullet"") bc = 12;
+            if (onm == ""obj_vertspider"") bc = 13;
+            if (onm == ""blt_crybullet2"") bc = 5;
+            s += ""["" + string(round(x)) + "","" + string(round(y)) + "","" + string(round(speed * 10)) + "","" + string(round(direction)) + "","" + string(bc) + ""]"";
             bn += 1;
         }
     }
 }
 s += ""]"";
+// waterboard (floating seed) positions — same positional perception as objs:
+// the seeds are visible sprites on screen; exact positions make the
+// water5/bridgepuzz1 puzzle deterministic to plan.
+var wb = asset_get_index(""obj_waterboard"");
+if (wb != -1)
+{
+    var wn = instance_number(wb);
+    if (wn > 0)
+    {
+        var wbv = """";
+        var wi;
+        for (wi = 0; wi < wn; wi++)
+        {
+            var wo = instance_find(wb, wi);
+            wbv += string(round(wo.x)) + ""|"" + string(round(wo.y)) + "";"";
+        }
+        s += "","" + q + ""boards"" + q + "":"" + q + wbv + q;
+    }
+}
 // interactable object positions in the current room — the exact coordinates
 // the player character must reach to use them. This is positional perception
 // (everything here is visible on screen), not walkthrough knowledge: a human

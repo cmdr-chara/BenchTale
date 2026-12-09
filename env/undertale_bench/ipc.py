@@ -72,8 +72,18 @@ def _game_hwnd() -> int:
     def cb(h, _lp):
         buf = ctypes.create_unicode_buffer(256)
         user32.GetWindowTextW(h, buf, 256)
-        if "UNDERTALE" in buf.value.upper() and user32.IsWindowVisible(h):
-            found.append(h)
+        title = buf.value.upper()
+        if user32.IsWindowVisible(h):
+            if ("UNDERTALE" in title) or ("FLOWEYTALE" in title):
+                found.append(h)
+            else:
+                try:
+                    import win32process, psutil
+                    _, pid = win32process.GetWindowThreadProcessId(h)
+                    if psutil.Process(pid).name().upper() == "UNDERTALE.EXE":
+                        found.append(h)
+                except Exception:
+                    pass
         return True
 
     user32.EnumWindows(_WNDENUM(cb), 0)

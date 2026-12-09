@@ -4,3 +4,13 @@ tools/
 runs/
 data*.win
 .vs/
+tas_data/*.mkv
+tas_data/verify_*.png
+tas_data/check_*.png
+tas_data/frame_*.png
+tas_data/info.html
+tas_data/movie.html
+tas_data/pts.txt
+
+tas_data/dataset/frames/
+tas_data/tpe_encode.mkv

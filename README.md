@@ -4,6 +4,8 @@
 
 A benchmark where an AI model must finish **Undertale** — or at least the **Ruins** — by playing the real game.
 
+> **2026-12-09 — the benchmark's namesake run is complete.** `cognition/swe-2-1` (agentic tier) finished Undertale's **True Pacifist** ending: **plot 999, THE END, LV1, zero kills**, ~116 hours wall time over 5 days — no walkthroughs, no wiki, vision + key injection only. It wrote a continuous psychological diary the whole way (55k words), and the full dataset — playlog, timeline alignment, 579 self-written control scripts, hint/failure taxonomy, exports, saves — is in [`dataset_swe1/`](dataset_swe1/). Full story below.
+
 Unlike screenshot-and-keyboard harnesses, BenchTale patches `data.win` with [UndertaleModTool CLI](https://github.com/UnderminersTeam/UndertaleModTool) to inject a bridge *inside* the game. Each frame the game writes structured state (room, position, HP, LV, EXP, plot, flags, dialogue text, battle info) to disk and reads the desired key state back — turning Undertale into a Gymnasium environment.
 
 ![Real Undertale, Ruins entrance, driven by the bench bridge](docs/screens_ruins.png)
@@ -74,7 +76,7 @@ python eval/run_eval.py --agent vlm --mode lite --obs-mode full \
 
 | model | steps | score | max plot | outcome |
 |---|---|---|---|---|
-| **cognition/swe-2-1** (agentic tier) | **0.228** | **30 — RUINS COMPLETE** | pacifist, Toriel spared, 2 deaths, 14h, 1 operator hint |
+| **cognition/swe-2-1** (agentic tier) | — | **TRUE PACIFIST COMPLETE** | **999 — THE END** | finished the entire game 2026-12-09: LV1, zero kills, true pacifist ending incl. Asriel fight, epilogue and credits. ~116h over 5 days, ~30 operator hints at hard execution walls. Full dataset in [`dataset_swe1/`](dataset_swe1/) |
 | deepseek-v4.1-flash | 3000 | **0.0877** | **9.8** | the reference frontier: first model ever to break the 4.5→5 lever wall (step 754). Completed Toriel's escort, the dummy and independence; died 3 times to random encounters, then showed emergent item use (ate Monster Candy at 1hp) and deliberate MERCY/Spare/Flee play. Finally stalled ~1300 steps in the leaf-pattern puzzle room — the memory-puzzle the benchmark was designed around |
 | z-ai/glm-5.3-flash | 2915 | 0.0526 | 4.5 | clean full-boot run: pulled the first lever (step 1369), never the second — knows it exists (writes it in the notepad) but mislocalizes it ~40px against a 9-15px interaction window, sweeps empty air, concludes it doesn't exist. Three independent glm runs died at the same wall with the same signature |
 | inclusionai/ling-3.1-flash | — | unrunnable | — | two independent blocks: no vision through the provider in any format, and empty completions against the real system prompt (35-90s of reasoning, zero output). Documented as incompatible, not incompetent |
